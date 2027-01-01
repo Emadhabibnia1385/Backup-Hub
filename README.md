@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="./assets/readme/banner.svg" width="100%" alt="Backup Hub: بکاپ همه‌ی پنل‌های VPN در یک هاب، رمزدار و با ارسال به بله و تلگرام">
+  <img src="./assets/readme/banner.svg" width="100%" alt="Backup Hub: every VPN panel backed up in one hub, encrypted, with a copy in Bale and Telegram">
 </p>
 
-<h1 align="center">بکاپ هاب</h1>
+<h1 align="center">Backup Hub</h1>
 
 <p align="center">
-  بکاپ همه‌ی پنل‌های VPN در یک جا:<br>
-  با فاصله‌ی دقیقه‌ای، بررسی‌شده، رمزدار، و با یک نسخه در بله و تلگرام.
+  Backups of all your VPN panels in one place:<br>
+  by the minute, checked, encrypted, with a copy in Bale or Telegram.
 </p>
 
 <p align="center">
-  <a href="#install">نصب</a> · <a href="#panels">پنل‌های پشتیبانی‌شده</a> · <a href="#bale">اتصال بله</a> · <a href="#restore">بازگردانی</a> · <a href="#upgrade">ارتقا از نسخه‌ی ۳</a> · <a href="#faq">رفع مشکل</a>
+  <a href="#install">Install</a> · <a href="#panels">Supported panels</a> · <a href="#bale">Connect Bale</a> · <a href="#restore">Restore</a> · <a href="#upgrade">Upgrade from version 3</a> · <a href="#faq">Troubleshooting</a>
 </p>
 
 <p align="center">
@@ -21,186 +21,186 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f766e?style=flat-square&labelColor=134e4a" alt="MIT license"></a>
 </p>
 
-<p align="center"><b>فارسی</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.fa.md">فارسی</a></p>
 
-سرور پنل که از دست برود، کاربرها، کلیدها و لینک‌های اشتراک هم با آن می‌روند. **بکاپ هاب** روی یک سرور جدا می‌نشیند، از همه‌ی پنل‌ها بکاپ می‌گیرد، سالم بودن هر فایل را بررسی می‌کند و یک نسخه‌ی رمزدار به بله یا تلگرام می‌فرستد. اگر بکاپ سروری عقب بیفتد، خودش خبر می‌دهد.
+When a panel's server is lost, its users, keys and subscription links go with it. **Backup Hub** runs on a separate server, takes backups from all your panels, checks that every file is sound, and sends an encrypted copy to Bale or Telegram. If a server falls behind, it tells you.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dashboard-dark.jpg">
-    <img src="./assets/readme/dashboard.jpg" width="100%" alt="داشبورد بکاپ هاب با وضعیت سرورها، آخرین بکاپ‌ها و نمودار بکاپ‌های موفق و ناموفق ۱۴ روز">
+    <img src="./assets/readme/dashboard.jpg" width="100%" alt="The dashboard with server status, recent backups and a chart of good and failed backups over 14 days">
   </picture>
 </p>
-<p align="center"><sub>تصویرها با داده‌ی نمونه گرفته شده‌اند.</sub></p>
+<p align="center"><sub>Screenshots use sample data. The web panel is in Persian.</sub></p>
 
-## چه کار می‌کند
+## What it does
 
 | | |
 | --- | --- |
-| **فاصله‌ی دقیقه‌ای** | برای هر سرور جدا، از ۱ دقیقه تا یک هفته. اگر چیزی عوض نشده باشد، نسخه‌ی تکراری ذخیره نمی‌شود. |
-| **تشخیص خودکار** | پنل‌های روی سرور، نسخه و نوع دیتابیس را خودش پیدا می‌کند. |
-| **بکاپ بررسی‌شده** | دیتابیس زنده با ابزار خودش کپی می‌شود و SHA-256 و سلامت دیتابیس پیش از ذخیره چک می‌شود. |
-| **بله و تلگرام** | فایل‌ها رمزدار می‌روند، فایل بزرگ چندبخشی می‌شود و ارسال قطع‌شده از همان بخش ادامه پیدا می‌کند. |
-| **نگهداری هوشمند** | آخرین‌ها، یکی برای هر روز و یکی برای هر هفته می‌ماند. بکاپ مهم را می‌شود سنجاق کرد. |
-| **هشدار** | بکاپ عقب‌افتاده، خطای پشت سر هم و پر شدن دیسک، همراه خبر درست شدنش. |
-| **پنل وب فارسی** | راست‌به‌چپ، روشن و تاریک، مناسب موبایل؛ ساخته‌شده با [نسیم](https://nasim.nyxon.tech/). |
+| **Intervals by the minute** | Set per server, from 1 minute to a week. Unchanged data is not stored twice. |
+| **Automatic detection** | Finds the panels on a server, their versions and their databases. |
+| **Checked backups** | Live databases are copied with their own tools. SHA-256 and database integrity are checked before a backup is stored. |
+| **Bale and Telegram** | Files are sent encrypted, large files go in parts, and an interrupted upload resumes from the same part. |
+| **Retention** | Keeps the latest backups, one per day and one per week. Important ones can be pinned. |
+| **Alerts** | Late backups, repeated errors and a filling disk, and a message once things recover. |
+| **Persian web panel** | Right to left, light and dark, works on phones; built with [Nasim](https://nasim.nyxon.tech/). |
 
 <a id="install"></a>
 
-## نصب
+## Install
 
-روی یک سرور **جدا از پنل‌ها** با Ubuntu 22.04 یا Debian 12 به بالا:
+On a server **apart from your panels**, with Ubuntu 22.04, Debian 12 or newer:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Emadhabibnia1385/Backup-Hub/main/install-hub.sh -o install-hub.sh && sudo bash install-hub.sh
 ```
 
-از منو `install` را بزن. نصب‌کننده نوع HTTPS، پورت (پیش‌فرض `8443`) و رمز مدیر را می‌پرسد و آدرس پنل را نشان می‌دهد. دامنه لازم نیست.
+Choose `install` from the menu. The installer asks for the kind of HTTPS, the port (`8443` by default) and the admin password, then shows the panel's address. No domain is needed.
 
 > [!IMPORTANT]
-> بعد از نصب، یک کپی از `/var/lib/backup-hub/secret.key` را جای دیگری نگه دار. بدون آن، رمزها و توکن‌های ذخیره‌شده‌ی هاب خوانده نمی‌شوند.
+> After installing, keep a copy of `/var/lib/backup-hub/secret.key` somewhere else. Without it, the passwords and tokens stored in the hub cannot be read.
 
-## اضافه کردن سرور
+## Add a server
 
-<img src="./assets/readme/servers.jpg" width="100%" alt="فهرست سرورها با وضعیت، نوار ۱۴ روز گذشته، پنل، نسخه و فاصله‌ی بکاپ">
+<img src="./assets/readme/servers.jpg" width="100%" alt="The list of servers with status, the last 14 days, panel, version and backup interval">
 
-در پنل وب «افزودن سرور» را بزن و یکی از سه راه را انتخاب کن:
+Press «افزودن سرور» (Add server) in the web panel and pick one of three ways:
 
-| روش | مناسب برای | روی سرور چه نصب می‌شود؟ |
+| Way | Good for | What is installed on the server? |
 | --- | --- | --- |
-| **ایجنت** (پیشنهادی) | همه‌ی پنل‌ها، سرور پشت فایروال یا NAT | یک سرویس کوچک. خودش به هاب وصل می‌شود و پورتی باز نمی‌کند. |
-| **SSH** | همه‌ی پنل‌ها، وقتی نمی‌خواهی چیزی نصب شود | هیچ |
-| **API پنل** | خانواده‌ی x-ui و S-UI، وقتی به سرور دسترسی نداری | هیچ |
+| **Agent** (recommended) | All panels, servers behind a firewall or NAT | A small service. It connects to the hub itself and opens no port. |
+| **SSH** | All panels, when you want nothing installed | Nothing |
+| **Panel API** | The x-ui family and S-UI, when you have no access to the server | Nothing |
 
-برای ایجنت، پنل وب یک دستور یک‌بارمصرف می‌دهد. آن را روی سرور بزن و همان صفحه رسیدن اولین بکاپ را نشان می‌دهد.
+For the agent, the web panel gives you a single-use command. Run it on the server and the same page shows the first backup arriving.
 
 <a id="panels"></a>
 
-## پنل‌های پشتیبانی‌شده
+## Supported panels
 
-| خانواده | پنل‌ها |
+| Family | Panels |
 | --- | --- |
-| **x-ui** | 3x-ui (ثنایی) قدیم و جدید، x-ui علیرضا، TX-UI و x-ui قدیمی |
-| **مرزبان و هم‌خانواده‌ها** | مرزبان، مرزنشین، پاسارگاد قدیم و جدید، ربکا |
-| **مدیریت کامل** | هیدیفای، Remnawave، S-UI، Xboard، IBSng، Blitz |
-| **وایرگارد و بقیه** | WGDashboard، wg-easy، AmneziaWG، Outline، OpenVPN، OpenVPN Access Server، SoftEther |
-| **هر چیز دیگر** | «مسیر دلخواه»: هر فایل و پوشه‌ای که بدهی |
+| **x-ui** | 3x-ui (Sanaei) old and new, Alireza's x-ui, TX-UI and the older x-ui |
+| **Marzban and relatives** | Marzban, Marzneshin, PasarGuard old and new, Rebecca |
+| **Full management** | Hiddify, Remnawave, S-UI, Xboard, IBSng, Blitz |
+| **WireGuard and others** | WGDashboard, wg-easy, AmneziaWG, Outline, OpenVPN, OpenVPN Access Server, SoftEther |
+| **Anything else** | Custom paths: any file or folder you name |
 
-دیتابیس‌های SQLite، MySQL / MariaDB و PostgreSQL / TimescaleDB، و نصب با Docker پوشش داده شده‌اند.
+SQLite, MySQL / MariaDB and PostgreSQL / TimescaleDB are covered, and so are Docker installs.
 
 <a id="bale"></a>
 
-## اتصال بله یا تلگرام
+## Connect Bale or Telegram
 
-<img src="./assets/readme/destinations-dark.jpg" width="100%" alt="تنظیمات مقصد بله: رمزگذاری، متن بی‌نشان و هشدار خرابی">
+<img src="./assets/readme/destinations-dark.jpg" width="100%" alt="Settings of a Bale destination: encryption, discreet text and failure alerts">
 
-1. در بله از `@botfather` یک ربات بساز و توکنش را بردار.
-2. ربات را به گروه بکاپ اضافه کن و آنجا یک پیام بنویس.
-3. در بخش «بله و تلگرام» توکن را وارد کن. هاب گفتگوها را پیدا می‌کند؛ یکی را انتخاب کن.
+1. Make a bot with `@botfather` in Bale and copy its token.
+2. Add the bot to your backup group and write a message there.
+3. Enter the token under «بله و تلگرام» (Bale and Telegram). The hub finds the chats; pick one.
 
-فایل‌ها با AES-256 و رمزی که خودت تعیین می‌کنی بسته می‌شوند. **این رمز را جایی بیرون از سرور یادداشت کن.** هاب داخل ایران مستقیم به بله می‌رسد؛ برای تلگرام می‌شود پروکسی گذاشت.
+Files are encrypted with AES-256 and a password you choose. **Write that password down somewhere outside the server.** Inside Iran the hub reaches Bale directly; for Telegram you can set a proxy.
 
 <a id="restore"></a>
 
-## بازگردانی
+## Restore
 
-فایلی که از پنل وب دانلود می‌کنی رمز ندارد. برای فایلی که در بله یا تلگرام است، هاب لازم نیست و روی هر لینوکسی باز می‌شود:
+A file downloaded from the web panel is not encrypted. A file from Bale or Telegram opens on any Linux machine, without the hub:
 
 ```bash
-# اگر فایل چندبخشی است
+# only if it came in parts
 cat FILE.tar.gz.enc.part* > FILE.tar.gz.enc
 
-# باز کردن رمز
+# decrypt
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in FILE.tar.gz.enc -out FILE.tar.gz
 tar -xzf FILE.tar.gz
 ```
 
-داخل آرشیو `manifest.json` (نسخه‌ی پنل و checksumها)، پوشه‌ی `db` و پوشه‌ی `files` است. مراحل برگرداندن هر پنل در صفحه‌ی همان سرور، زبانه‌ی «بازگردانی» نوشته شده. **پیش از روز حادثه یک بار روی سرور آزمایشی امتحانش کن.**
+The archive holds `manifest.json` (the panel's version and checksums), a `db` folder and a `files` folder. The steps for each panel are on its server's page, in the «بازگردانی» (Restore) tab. **Try it once on a spare server before you need it.**
 
 <a id="upgrade"></a>
 
-## ارتقا از نسخه‌ی ۳
+## Upgrade from version 3
 
-نصب‌کننده را روی همان سرور مستر اجرا کن. نسخه‌ی قبلی را در `/root/backup-hub` پیدا می‌کند و سرورها و بکاپ‌ها را منتقل می‌کند؛ پوشه‌ی قبلی دست نمی‌خورد. کلاینت‌های قدیمی هم به کارشان ادامه می‌دهند تا با فرصت، از صفحه‌ی هر سرور «جایگزینی با ایجنت جدید» را بزنی.
+Run the installer on the same master server. It finds the previous version in `/root/backup-hub` and moves its servers and backups over; the old folder is left untouched. Old clients keep working until you replace each one with the new agent from its server's page.
 
-## دستورها
+## Commands
 
 ```bash
-sudo bash install-hub.sh update      # به‌روزرسانی؛ اگر بالا نیاید، نسخه‌ی قبل برمی‌گردد
-sudo bash install-hub.sh password    # رمز تازه برای مدیر
-sudo bash install-hub.sh status      # وضعیت سرویس
-sudo bash install-hub.sh logs        # لاگ زنده
-sudo bash install-hub.sh uninstall   # حذف برنامه؛ بکاپ‌ها می‌مانند
+sudo bash install-hub.sh update      # update; goes back to the previous version if it does not start
+sudo bash install-hub.sh password    # a new admin password
+sudo bash install-hub.sh status      # the service's status
+sudo bash install-hub.sh logs        # live log
+sudo bash install-hub.sh uninstall   # remove the program; backups stay
 ```
 
-## امنیت
+## Security
 
-- اتصال ایجنت با HTTPS و اثر انگشت گواهی بررسی می‌شود، حتی بدون دامنه.
-- کد نصب یک‌بارمصرف است و یک ساعت اعتبار دارد. توکن ایجنت فقط به‌صورت هش ذخیره می‌شود.
-- رمزهای SSH و پنل رمزشده می‌مانند و پنل وب هیچ‌وقت نشانشان نمی‌دهد.
-- ورود محدودیت تلاش دارد و سرویس با کاربر جدا و بدون دسترسی root اجرا می‌شود.
-- با «متن بی‌نشان»، نام پنل و آمار کاربرها در پیام بله و نام فایل نمی‌آید.
+- The agent's connection uses HTTPS and checks the certificate's fingerprint, even without a domain.
+- The install code works once and for one hour. Only a hash of the agent's token is stored.
+- SSH and panel passwords are stored encrypted, and the web panel never shows them.
+- Sign-in attempts are limited, and the service runs as its own user without root access.
+- With discreet text on, panel names and user counts stay out of Bale messages and file names.
 
-گزارش خصوصی مشکل امنیتی: [SECURITY.md](SECURITY.md)
+Report a security problem privately: [SECURITY.md](SECURITY.md)
 
 <a id="faq"></a>
 
-## رفع مشکل
+## Troubleshooting
 
 <details>
-<summary><b>مرورگر می‌گوید گواهی معتبر نیست</b></summary>
+<summary><b>The browser says the certificate is not valid</b></summary>
 
-در نصب بدون دامنه، گواهی را خود هاب می‌سازد و این پیام طبیعی است. اگر دامنه داری، هنگام نصب گزینه‌ی ۲ (فایل گواهی) یا ۳ (nginx یا Caddy) را انتخاب کن.
+Without a domain the hub makes its own certificate, so this message is expected. If you have a domain, choose option 2 (certificate files) or 3 (nginx or Caddy) while installing.
 </details>
 
 <details>
-<summary><b>سرور بعد از زدن دستور وصل نمی‌شود</b></summary>
+<summary><b>The server does not connect after running the command</b></summary>
 
-روی سرور پنل لاگ را ببین و مطمئن شو به پورت هاب دسترسی دارد:
+Read the log on the panel's server and make sure it can reach the hub's port:
 
 ```bash
 journalctl -u backup-hub-agent -n 50 --no-pager
 ```
 
-کد نصب بعد از یک ساعت باطل می‌شود؛ از صفحه‌ی سرور دستور تازه بگیر.
+The install code expires after an hour; get a new command from the server's page.
 </details>
 
 <details>
-<summary><b>هاب گفتگوی بله را پیدا نمی‌کند</b></summary>
+<summary><b>The hub does not find the Bale chat</b></summary>
 
-ربات باید عضو گروه باشد و بعد از عضویت یک پیام نوشته شده باشد. بعد دوباره «پیدا کردن گفتگوها» را بزن، یا شناسه‌ی گفتگو را دستی وارد کن.
+The bot must be a member of the group, and a message must be written after it joined. Then search for chats again, or enter the chat id by hand.
 </details>
 
 <details>
-<summary><b>سرور به GitHub یا PyPI دسترسی ندارد</b></summary>
+<summary><b>The server cannot reach GitHub or PyPI</b></summary>
 
-پروژه را روی سرور کپی کن و آینه‌ی pip بده:
+Copy the project to the server and give it a pip mirror:
 
 ```bash
 sudo HUB_SOURCE=/root/Backup-Hub PIP_INDEX_URL=https://mirror.example/simple bash install-hub.sh install
 ```
 </details>
 
-## توسعه
+## Development
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -r hub/requirements.txt pytest
-python -m pytest                              # تست‌ها
-cd web && npm ci && npm run build             # خروجی در hub/static
+python -m pytest                              # tests
+cd web && npm ci && npm run build             # output in hub/static
 ```
 
-| پوشه | محتوا |
+| Folder | Contents |
 | --- | --- |
-| `hub/` | سرور، زمان‌بندی، ارسال و `agent.py` که روی پنل‌ها اجرا می‌شود |
-| `web/` | پنل وب با React و [نسیم](https://nasim.nyxon.tech/) |
-| `tests/` | تست‌های ایجنت، هاب و مسیر کامل |
-| `bot.py` | ربات قبلی ادغام پورت؛ [راهنمایش](docs/merge-bot.md) |
+| `hub/` | The server, schedule, delivery, and `agent.py`, which runs on the panels |
+| `web/` | The web panel, with React and [Nasim](https://nasim.nyxon.tech/) |
+| `tests/` | Tests of the agent, the hub and the whole path |
+| `bot.py` | The earlier port-merging bot; [its guide](docs/merge-bot.md) (Persian) |
 
-تغییرات هر نسخه در [CHANGELOG.md](CHANGELOG.md) است.
+Changes in each version are in [CHANGELOG.md](CHANGELOG.md).
 
-## پشتیبانی
+## Support
 
-سؤال و مشکل: [Issues](https://github.com/Emadhabibnia1385/Backup-Hub/issues) یا تلگرام [@EmadHabibnia](https://t.me/EmadHabibnia)
+Questions and problems: [Issues](https://github.com/Emadhabibnia1385/Backup-Hub/issues) or Telegram [@EmadHabibnia](https://t.me/EmadHabibnia)
 
-دانش پنل‌ها از [VPNOpsNyx](https://github.com/nyxon-tech/vpnopsnyx) و رابط کاربری با [نسیم](https://nasim.nyxon.tech/). بازبینی طراحی با راهنمای [unslop](https://github.com/heydamir/unslop) از Damir Sokolovsky. منتشرشده با مجوز [MIT](LICENSE).
+Panel knowledge from [VPNOpsNyx](https://github.com/nyxon-tech/vpnopsnyx), interface built with [Nasim](https://nasim.nyxon.tech/). Design review guided by [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky. Released under the [MIT license](LICENSE).

@@ -1,26 +1,28 @@
-# تغییرات
+# Changelog
+
+**English** · [فارسی](CHANGELOG.fa.md)
 
 ## 4.0.0
 
-بازنویسی کامل بکاپر پنل‌های ایران با نام تازه‌ی **Backup Hub**.
+A full rewrite of the Iran panel backuper under its new name, **Backup Hub**.
 
-### تازه
+### New
 
-- پشتیبانی از ۱۸ نوع پنل به‌جای فقط x-ui، با تشخیص خودکار پنل و نسخه، و «مسیر دلخواه» برای بقیه.
-- سه روش اتصال: ایجنت، SSH و API پنل.
-- فاصله‌ی بکاپ از ۱ دقیقه تا یک هفته، جدا برای هر سرور.
-- ارسال رمزدار به بله و تلگرام با چندبخشی کردن، ادامه‌ی ارسال قطع‌شده و پروکسی.
-- پنل وب تازه با نسیم: داشبورد، سرورها، بکاپ‌ها، مقصدها و تنظیمات.
-- نوار ۱۴ روز گذشته کنار هر سرور و نمودار بکاپ‌های موفق و ناموفق در داشبورد.
-- نگهداری روزانه و هفتگی، سنجاق کردن، و راهنمای بازگردانی هر پنل.
-- هشدار بکاپ عقب‌افتاده، خطای پشت سر هم و کمبود فضای دیسک.
-- نصب‌کننده‌ی یک‌خطی با به‌روزرسانی برگشت‌پذیر و انتقال از نسخه‌ی ۳.
+- 18 kinds of panel instead of x-ui alone, with the panel and its version found automatically, and custom paths for everything else.
+- Three ways to connect: agent, SSH and the panel's API.
+- Backup intervals from 1 minute to a week, set per server.
+- Encrypted delivery to Bale and Telegram in parts, with resumed uploads and proxy support.
+- A new web panel built with Nasim: dashboard, servers, backups, destinations and settings.
+- A strip of the last 14 days beside every server, and a dashboard chart of good and failed backups.
+- Daily and weekly retention, pinned backups, and a restore guide for each panel.
+- Alerts for late backups, repeated errors and low disk space.
+- A one-line installer with updates that roll back, and migration from version 3.
 
-### امنیت
+### Security
 
-- HTTPS پیش‌فرض با بررسی اثر انگشت گواهی، کد نصب یک‌بارمصرف و ذخیره‌ی رمزشده‌ی اطلاعات ورود.
-- هر بکاپ پیش از پذیرفته شدن با checksum و بررسی خود دیتابیس سنجیده می‌شود.
+- HTTPS by default with certificate fingerprint checks, single-use install codes and encrypted storage of credentials.
+- Every backup is checked with a checksum and the database's own check before it is accepted.
 
-### اصلاح
+### Fixed
 
-- نام متغیر توکن ربات در `.env.example` با چیزی که `bot.py` می‌خواند یکی شد (`TOKEN`).
+- The bot token's name in `.env.example` now matches what `bot.py` reads (`TOKEN`).

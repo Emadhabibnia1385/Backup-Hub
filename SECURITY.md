@@ -1,7 +1,9 @@
-# امنیت
+# Security
 
-مشکل امنیتی را در Issue عمومی ننویس. از [گزارش خصوصی GitHub](https://github.com/Emadhabibnia1385/Backup-Hub/security/advisories/new) یا تلگرام [@EmadHabibnia](https://t.me/EmadHabibnia) استفاده کن.
+**English** · [فارسی](SECURITY.fa.md)
 
-در گزارش بنویس کدام نسخه است، چطور تکرار می‌شود و چه اثری دارد. فایل بکاپ، توکن، رمز یا آدرس واقعی سرور نفرست.
+Do not report a security problem in a public issue. Use [GitHub's private report](https://github.com/Emadhabibnia1385/Backup-Hub/security/advisories/new) or Telegram [@EmadHabibnia](https://t.me/EmadHabibnia).
 
-فقط آخرین نسخه اصلاح امنیتی می‌گیرد.
+Say which version it is, how to reproduce it and what it leads to. Do not send a backup file, a token, a password or a real server address.
+
+Only the latest version gets security fixes.
