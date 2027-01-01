@@ -2,6 +2,7 @@
 import re
 
 from . import agent
+from .words import say
 
 XUI_NAMES = {"3x-ui": "3x-ui (ثنایی)", "alireza-x-ui": "x-ui (علیرضا)", "tx-ui": "TX-UI", "x-panel": "X-Panel",
              "x-ui": "x-ui (قدیمی)", "": "3x-ui / x-ui"}
@@ -48,11 +49,11 @@ def generation(panel, flavour, version):
     major = re.match(r"v?(\d+)", version or "")
     if since is None or not major:
         return ""
-    return "نسخه جدید" if int(major.group(1)) >= since else "نسخه قدیم"
+    return say("نسخه جدید" if int(major.group(1)) >= since else "نسخه قدیم")
 
 
 def title(panel, flavour=""):
-    return XUI_NAMES.get(flavour, flavour) if panel == "xui" else NAMES.get(panel, panel)
+    return say(XUI_NAMES.get(flavour, flavour) if panel == "xui" else NAMES.get(panel, panel))
 
 
 def describe(panel, flavour="", version=""):
@@ -62,9 +63,9 @@ def describe(panel, flavour="", version=""):
 
 def restore_steps(panel):
     if panel in CLI:
-        return [step.format(cli=CLI[panel]) for step in COMPOSE_STEPS]
-    return RESTORE.get(panel, GENERIC)
+        return [say(step).format(cli=CLI[panel]) for step in COMPOSE_STEPS]
+    return [say(step) for step in RESTORE.get(panel, GENERIC)]
 
 
 def catalog():
-    return [{"id": panel, "title": NAMES[panel], "api": panel in API_PANELS} for panel in agent.PANELS]
+    return [{"id": panel, "title": title(panel) if panel != "xui" else say(NAMES[panel]), "api": panel in API_PANELS} for panel in agent.PANELS]

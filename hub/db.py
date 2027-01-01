@@ -91,6 +91,7 @@ DEFAULTS = {
     "max_upload_mb": 4096, "public_url": "", "legacy_enabled": False, "legacy_token_hash": "",
     "archive_password": "",   # encrypted
     "disk_alerted": False,
+    "language": "en",         # of alerts and captions; the web panel sets it along with its own
 }
 
 

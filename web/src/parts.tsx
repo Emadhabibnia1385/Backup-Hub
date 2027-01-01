@@ -2,6 +2,7 @@ import { Chip, ErrorState, FilterChips, formatNumber, LtrText, Notice, NumberFie
 import type { Day, PanelInfo, Server, Status } from './api';
 import { reason } from './api';
 import { minutes } from './format';
+import { language } from './language';
 import { t } from './strings';
 
 const TONES: Record<Status, StatusTone> = {
@@ -14,7 +15,7 @@ export function ServerStatus({ server, size = 'sm' }: { server: Server; size?: '
 }
 
 /** Persian with names, paths and commands in it. Each of those keeps its own direction and its Latin digits. */
-export const Mixed = ({ text }: { text: string }) => (
+export const Mixed = ({ text }: { text: string }) => language === 'en' ? <span>{text}</span> : (
   <span>
     {text.split(/([\w/~.-](?:[ -~]*[\w/*])?)/).map((part, index) => (index % 2 ? <LtrText key={index}>{part}</LtrText> : part))}
   </span>

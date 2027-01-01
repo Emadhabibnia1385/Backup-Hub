@@ -7,7 +7,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from . import db, destinations, security, sources, storage
+from . import db, destinations, security, sources, storage, words
 
 log = logging.getLogger("hub")
 RUN_LIMIT = 2 * 3600
@@ -129,11 +129,11 @@ def check_alerts():
         name = destinations.plain(server["name"])
         if bad and not server["alerted"]:
             db.update("servers", server["id"], alerted=1)
-            when = destinations.jalali(server["last_ok_at"]) if server["last_ok_at"] else "هنوز هیچ"
-            destinations.alert(f"⚠️ بکاپ «{name}» انجام نمی‌شود.\nآخرین بکاپ سالم: {when}")
+            when = destinations.when(server["last_ok_at"]) if server["last_ok_at"] else words.say("هنوز هیچ")
+            destinations.alert(words.say("⚠️ بکاپ «{name}» انجام نمی‌شود.\nآخرین بکاپ سالم: {when}").format(name=name, when=when))
         elif status == "ok" and server["alerted"]:
             db.update("servers", server["id"], alerted=0)
-            destinations.alert(f"✅ بکاپ «{name}» دوباره انجام می‌شود.")
+            destinations.alert(words.say("✅ بکاپ «{name}» دوباره انجام می‌شود.").format(name=name))
 
 
 def check_disk():
@@ -142,7 +142,8 @@ def check_disk():
     low = disk["free"] < max(2 << 30, disk["total"] * LOW_DISK)
     if low and not db.setting("disk_alerted"):
         db.set_setting("disk_alerted", True)
-        destinations.alert(f"⚠️ فضای بکاپ هاب رو به پایان است: {destinations.file_size(disk['free'])} باقی مانده.")
+        destinations.alert(words.say("⚠️ فضای بکاپ هاب رو به پایان است: {free} باقی مانده.")
+                           .format(free=destinations.file_size(disk["free"])))
     elif not low and db.setting("disk_alerted") and disk["free"] > disk["total"] * LOW_DISK * 1.5:
         db.set_setting("disk_alerted", False)
 

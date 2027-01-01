@@ -31,7 +31,7 @@ When a panel's server is lost, its users, keys and subscription links go with it
     <img src="./assets/readme/dashboard.jpg" width="100%" alt="The dashboard with server status, recent backups and a chart of good and failed backups over 14 days">
   </picture>
 </p>
-<p align="center"><sub>Screenshots use sample data. The web panel is in Persian.</sub></p>
+<p align="center"><sub>Screenshots use sample data. The web panel comes in English and Persian.</sub></p>
 
 ## What it does
 
@@ -43,7 +43,7 @@ When a panel's server is lost, its users, keys and subscription links go with it
 | **Bale and Telegram** | Files are sent encrypted, large files go in parts, and an interrupted upload resumes from the same part. |
 | **Retention** | Keeps the latest backups, one per day and one per week. Important ones can be pinned. |
 | **Alerts** | Late backups, repeated errors and a filling disk, and a message once things recover. |
-| **Persian web panel** | Right to left, light and dark, works on phones; built with [Nasim](https://nasim.nyxon.tech/). |
+| **Web panel in English and Persian** | One button switches the language, and alerts in Bale and Telegram follow it. Light and dark, works on phones; built with [Nasim](https://nasim.nyxon.tech/). |
 
 <a id="install"></a>
 
@@ -64,7 +64,7 @@ Choose `install` from the menu. The installer asks for the kind of HTTPS, the po
 
 <img src="./assets/readme/servers.jpg" width="100%" alt="The list of servers with status, the last 14 days, panel, version and backup interval">
 
-Press «افزودن سرور» (Add server) in the web panel and pick one of three ways:
+Press **Add server** in the web panel and pick one of three ways:
 
 | Way | Good for | What is installed on the server? |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ SQLite, MySQL / MariaDB and PostgreSQL / TimescaleDB are covered, and so are Doc
 
 1. Make a bot with `@botfather` in Bale and copy its token.
 2. Add the bot to your backup group and write a message there.
-3. Enter the token under «بله و تلگرام» (Bale and Telegram). The hub finds the chats; pick one.
+3. Enter the token under **Destinations**. The hub finds the chats; pick one.
 
 Files are encrypted with AES-256 and a password you choose. **Write that password down somewhere outside the server.** Inside Iran the hub reaches Bale directly; for Telegram you can set a proxy.
 
@@ -115,7 +115,7 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in FILE.tar.gz.enc 
 tar -xzf FILE.tar.gz
 ```
 
-The archive holds `manifest.json` (the panel's version and checksums), a `db` folder and a `files` folder. The steps for each panel are on its server's page, in the «بازگردانی» (Restore) tab. **Try it once on a spare server before you need it.**
+The archive holds `manifest.json` (the panel's version and checksums), a `db` folder and a `files` folder. The steps for each panel are on its server's page, in the **Restore** tab. **Try it once on a spare server before you need it.**
 
 <a id="upgrade"></a>
 

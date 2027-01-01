@@ -1,19 +1,21 @@
 import { formatNumber } from '@nyxon/nasim';
+import { language } from './language';
 import { t } from './strings';
 
 const zone = 'Asia/Tehran';
-const short = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+const locale = language === 'fa' ? 'fa-IR-u-ca-persian' : 'en-GB';
+const short = new Intl.DateTimeFormat(locale, {
   timeZone: zone, day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
 });
-const long = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+const long = new Intl.DateTimeFormat(locale, {
   timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
 });
-const dayName = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: zone, day: 'numeric', month: 'long' });
-const dayNumber = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: zone, day: 'numeric' });
-const decimal = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
+const dayName = new Intl.DateTimeFormat(locale, { timeZone: zone, day: 'numeric', month: 'long' });
+const dayNumber = new Intl.DateTimeFormat(locale, { timeZone: zone, day: 'numeric' });
+const decimal = new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: 1 });
 
 export const moment = (stamp: number) => short.format(stamp * 1000);
-/** Browsers put the Persian year first, so the order is set here. */
+/** Browsers put the Persian year first, so the order is set here for both languages. */
 export const fullMoment = (stamp: number) => {
   const part = Object.fromEntries(long.formatToParts(stamp * 1000).map((item) => [item.type, item.value]));
   return t.units.fullMoment(part.weekday ?? '', `${part.day} ${part.month} ${part.year}`, `${part.hour}:${part.minute}`);

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { api, formError, useAction } from '../api';
 import { Icon } from '../icons';
 import { FormError } from '../parts';
+import { otherLanguage, switchLanguage } from '../language';
 import { t } from '../strings';
 
 export function Login() {
@@ -37,6 +38,9 @@ export function Login() {
             </form>
           </Card.Content>
         </Card>
+        <Button variant="ghost" size="sm" className="self-center" onPress={switchLanguage}>
+          <span lang={otherLanguage}>{t.common.otherLanguage}</span>
+        </Button>
       </div>
     </main>
   );

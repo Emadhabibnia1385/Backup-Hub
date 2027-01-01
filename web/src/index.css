@@ -7,3 +7,9 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
+/* Nasim draws 0-9 as Persian digits through the font. Only Persian pages want that. */
+html:root:lang(en) {
+  font-feature-settings: normal;
+  --nasim-font-features: normal;
+}

@@ -133,6 +133,6 @@ const recentRow = (backup: Backup) => ({
   id: String(backup.id),
   label: backup.server,
   href: `/servers/${backup.server_id}`,
-  description: <Mixed text={`${backup.title}، ${size(backup.size)}`} />,
+  description: <Mixed text={`${backup.title}${t.common.comma}${size(backup.size)}`} />,
   value: <span className="text-sm text-muted">{ago(backup.created_at)}</span>,
 });

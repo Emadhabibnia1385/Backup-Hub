@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
-from . import agent, config, db, destinations, panels, security, sources, storage, worker
+from . import agent, config, db, destinations, panels, security, sources, storage, words, worker
 
 log = logging.getLogger("hub")
 STATIC = Path(__file__).parent / "static"
@@ -44,7 +44,7 @@ legacy_app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def problem(message, field=None, status=422):
-    return HTTPException(status, {"message": message, "field": field})
+    return HTTPException(status, {"message": words.say(message), "field": field})
 
 
 @app.middleware("http")
@@ -52,7 +52,7 @@ async def headers(request: Request, call_next):
     # The cookie is SameSite=Strict; the header is a second lock that no cross-site form can pick.
     if (request.url.path.startswith("/api/") and request.method not in ("GET", "HEAD")
             and request.headers.get("x-hub") != "1"):
-        return JSONResponse({"detail": {"message": "درخواست نامعتبر"}}, 403)
+        return JSONResponse({"detail": {"message": words.say("درخواست نامعتبر")}}, 403)
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -66,12 +66,14 @@ async def headers(request: Request, call_next):
 
 
 class Gate:
-    """Refuses large bodies before they are read. Two addresses take files, and both show their token first."""
+    """Notes the language a request asks for, and refuses large bodies before they are read. Two addresses take files, and both show their token first."""
 
     def __init__(self, app):
         self.app = app
 
     async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            words.ask(Request(scope).headers.get("x-language"))
         if scope["type"] == "http" and scope["method"] not in ("GET", "HEAD") and scope["path"] != "/agent/v2/backup":
             sent, limit = Request(scope).headers, MAX_JSON
             if scope["path"] == "/upload":
@@ -82,7 +84,7 @@ class Gate:
                     return await JSONResponse({"detail": "invalid token"}, 403)(scope, receive, send)
             length = sent.get("content-length", "")
             if "transfer-encoding" in sent or (length and (not length.isdigit() or int(length) > limit)):
-                return await JSONResponse({"detail": {"message": "حجم درخواست زیاد است."}}, 413)(scope, receive, send)
+                return await JSONResponse({"detail": {"message": words.say("حجم درخواست زیاد است.")}}, 413)(scope, receive, send)
         await self.app(scope, receive, send)
 
 
@@ -165,6 +167,8 @@ def login(body: Login, request: Request, response: Response):
                db.now() + SESSION_DAYS * 86400)
     response.set_cookie("hub_session", sid, max_age=SESSION_DAYS * 86400, httponly=True, samesite="strict",
                         secure=request.url.scheme == "https")
+    if words.asked():
+        db.set_setting("language", words.asked())
     return {"username": user["username"]}
 
 
@@ -271,6 +275,7 @@ def show_server(server, full=False):
     result = {key: server[key] for key in (
         "id", "name", "mode", "panel", "address", "interval_minutes", "last_seen", "last_ok_at", "last_error",
         "next_run_at", "agent_version", "hostname", "created_at")}
+    result["last_error"] = words.say(result["last_error"])
     result.update(
         enabled=bool(server["enabled"]), status=worker.status_of(server), panels=about,
         running=worker.running(server["id"]) is not None, days=storage.days_of(server["id"]), backups=totals["count"], size=totals["size"],
@@ -291,7 +296,8 @@ def show_server(server, full=False):
 
 
 def show_run(run):
-    return {key: run[key] for key in ("id", "cause", "status", "started_at", "finished_at", "saved", "error")}
+    return {**{key: run[key] for key in ("id", "cause", "status", "started_at", "finished_at", "saved")},
+            "error": words.say(run["error"])}
 
 
 @app.get("/api/catalog")
@@ -443,6 +449,8 @@ def show_backup(row):
         "SELECT t.name, t.kind, d.status, d.error, d.finished_at, d.parts_done, d.parts_total FROM deliveries d "
         "JOIN destinations t ON t.id = d.destination_id WHERE d.id IN "
         "(SELECT MAX(id) FROM deliveries WHERE backup_id = ? GROUP BY destination_id)", row["id"])
+    for item in result["deliveries"]:
+        item["error"] = words.say(item["error"])
     return result
 
 
@@ -556,7 +564,8 @@ class DestinationPatch(BaseModel):
 
 
 def show_destination(row):
-    result = {key: row[key] for key in ("id", "kind", "name", "chat_id", "every_minutes", "last_ok_at", "last_error")}
+    result = {key: row[key] for key in ("id", "kind", "name", "chat_id", "every_minutes", "last_ok_at")}
+    result["last_error"] = words.say(row["last_error"])
     result.update({key: bool(row[key]) for key in ("enabled", "encrypt", "discreet", "alerts")})
     result["proxy"] = security.unseal(row["secrets"]).get("proxy", "")
     result["sent"] = db.value("SELECT COUNT(*) FROM deliveries WHERE destination_id = ? AND status = 'ok'", row["id"])
@@ -607,7 +616,7 @@ def add_destination(body: DestinationIn, _: User):
     if body.encrypt and not archive_password_set() and not body.archive_password:
         raise problem("برای ارسال رمزدار، رمز آرشیو را تعیین کن.", "archive_password")
     try:
-        destinations.Bot(body.kind, body.token, body.proxy).message(body.chat_id, "✅ این گفتگو برای دریافت بکاپ‌ها وصل شد.")
+        destinations.Bot(body.kind, body.token, body.proxy).message(body.chat_id, words.say("✅ این گفتگو برای دریافت بکاپ‌ها وصل شد."))
     except destinations.SendError as error:
         raise problem(f"پیام آزمایشی نرسید: {error}", "chat_id", 400) from None
     if body.encrypt and body.archive_password:
@@ -658,7 +667,7 @@ def remove_destination(ident: int, _: User):
 def test_destination(ident: int, _: User):
     row = get_destination(ident)
     try:
-        destinations.bot_for(row).message(row["chat_id"], "✅ پیام آزمایشی بکاپ هاب")
+        destinations.bot_for(row).message(row["chat_id"], words.say("✅ پیام آزمایشی بکاپ هاب"))
     except destinations.SendError as error:
         db.update("destinations", ident, last_error=str(error))
         raise problem(str(error), status=400) from None
@@ -695,11 +704,12 @@ class SettingsIn(BaseModel):
     keep_weekly: int | None = Field(None, ge=0, le=520)
     public_url: Long | None = None
     legacy_enabled: bool | None = None
+    language: Literal["en", "fa"] | None = None
     archive_password: str | None = Field(None, max_length=200)
 
 
 def show_settings():
-    keys = ("interval_minutes", "keep_last", "keep_daily", "keep_weekly", "public_url", "legacy_enabled")
+    keys = ("interval_minutes", "keep_last", "keep_daily", "keep_weekly", "public_url", "legacy_enabled", "language")
     return {**{key: db.setting(key) for key in keys}, "archive_password_set": archive_password_set(),
             "legacy_ready": bool(db.setting("legacy_token_hash")), "version": agent.AGENT_VERSION,
             "tls": config.load()["tls"]}

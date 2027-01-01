@@ -27,8 +27,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dashboard-dark.jpg">
-    <img src="./assets/readme/dashboard.jpg" width="100%" alt="داشبورد بکاپ هاب با وضعیت سرورها، آخرین بکاپ‌ها و نمودار بکاپ‌های موفق و ناموفق ۱۴ روز">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dashboard-dark.fa.jpg">
+    <img src="./assets/readme/dashboard.fa.jpg" width="100%" alt="داشبورد بکاپ هاب با وضعیت سرورها، آخرین بکاپ‌ها و نمودار بکاپ‌های موفق و ناموفق ۱۴ روز">
   </picture>
 </p>
 <p align="center"><sub>تصویرها با داده‌ی نمونه گرفته شده‌اند.</sub></p>
@@ -43,7 +43,7 @@
 | **بله و تلگرام** | فایل‌ها رمزدار می‌روند، فایل بزرگ چندبخشی می‌شود و ارسال قطع‌شده از همان بخش ادامه پیدا می‌کند. |
 | **نگهداری هوشمند** | آخرین‌ها، یکی برای هر روز و یکی برای هر هفته می‌ماند. بکاپ مهم را می‌شود سنجاق کرد. |
 | **هشدار** | بکاپ عقب‌افتاده، خطای پشت سر هم و پر شدن دیسک، همراه خبر درست شدنش. |
-| **پنل وب فارسی** | راست‌به‌چپ، روشن و تاریک، مناسب موبایل؛ ساخته‌شده با [نسیم](https://nasim.nyxon.tech/). |
+| **پنل وب فارسی و انگلیسی** | زبان با یک دکمه عوض می‌شود و هشدارهای بله و تلگرام هم به همان زبان می‌آیند. روشن و تاریک، مناسب موبایل؛ ساخته‌شده با [نسیم](https://nasim.nyxon.tech/). |
 
 <a id="install"></a>
 
@@ -62,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/Emadhabibnia1385/Backup-Hub/main/in
 
 ## اضافه کردن سرور
 
-<img src="./assets/readme/servers.jpg" width="100%" alt="فهرست سرورها با وضعیت، نوار ۱۴ روز گذشته، پنل، نسخه و فاصله‌ی بکاپ">
+<img src="./assets/readme/servers.fa.jpg" width="100%" alt="فهرست سرورها با وضعیت، نوار ۱۴ روز گذشته، پنل، نسخه و فاصله‌ی بکاپ">
 
 در پنل وب «افزودن سرور» را بزن و یکی از سه راه را انتخاب کن:
 
@@ -92,7 +92,7 @@ curl -fsSL https://raw.githubusercontent.com/Emadhabibnia1385/Backup-Hub/main/in
 
 ## اتصال بله یا تلگرام
 
-<img src="./assets/readme/destinations-dark.jpg" width="100%" alt="تنظیمات مقصد بله: رمزگذاری، متن بی‌نشان و هشدار خرابی">
+<img src="./assets/readme/destinations-dark.fa.jpg" width="100%" alt="تنظیمات مقصد بله: رمزگذاری، متن بی‌نشان و هشدار خرابی">
 
 1. در بله از `@botfather` یک ربات بساز و توکنش را بردار.
 2. ربات را به گروه بکاپ اضافه کن و آنجا یک پیام بنویس.

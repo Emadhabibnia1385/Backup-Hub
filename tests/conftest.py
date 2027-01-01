@@ -43,6 +43,7 @@ def server_root(tmp_path, monkeypatch):
 def data(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "DATA", tmp_path / "data")
     db.init()
+    db.set_setting("language", "fa")
     return tmp_path / "data"
 
 

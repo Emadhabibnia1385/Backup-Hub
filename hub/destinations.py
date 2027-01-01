@@ -7,11 +7,11 @@ from datetime import datetime
 
 import httpx
 
-from . import db, panels, security, storage
+from . import db, panels, security, storage, words
 
 KINDS = {
-    "bale": {"title": "بله", "api": "https://tapi.bale.ai"},
-    "telegram": {"title": "تلگرام", "api": "https://api.telegram.org"},
+    "bale": {"api": "https://tapi.bale.ai"},
+    "telegram": {"api": "https://api.telegram.org"},
 }
 PART_SIZE = 45 * 1024 * 1024  # both refuse files above 50 MB
 MAX_ATTEMPTS = 8
@@ -38,7 +38,7 @@ class Bot:
         except (httpx.HTTPError, httpx.InvalidURL, ValueError) as error:
             # The token is part of the address, so an exception's text must not reach the log as it is.
             text = (str(error) or type(error).__name__).replace(self.token, "***")
-            raise SendError(f"{KINDS[self.kind]['title']} جواب نداد: {text}") from None
+            raise SendError(f"پیام‌رسان جواب نداد: {text}") from None
         try:
             body = answer.json()
         except ValueError:
@@ -97,6 +97,13 @@ def jalali(stamp):
     return f"{jy}/{jm:02d}/{jd:02d} {moment:%H:%M}"
 
 
+def when(stamp):
+    """Tehran time; the Persian calendar in Persian, the Gregorian in English."""
+    if words.language() == "fa":
+        return jalali(stamp)
+    return datetime.fromtimestamp(stamp, storage.TEHRAN).strftime("%Y-%m-%d %H:%M")
+
+
 def plain(text):
     """Both apps may read * _ ` [ as formatting."""
     return re.sub(r"[*_`\[\]]", " ", text)
@@ -107,18 +114,18 @@ def file_size(size):
 
 
 def caption(destination, server, backup, digest, part, parts, encrypted):
-    lines = [f"🗄 {plain(server['name'])}", f"🕒 {jalali(backup['created_at'])}", f"📦 {file_size(backup['size'])}"]
+    lines = [f"🗄 {plain(server['name'])}", f"🕒 {when(backup['created_at'])}", f"📦 {file_size(backup['size'])}"]
     if not destination["discreet"]:
         about = panels.describe(backup["panel"], backup["flavour"], backup["panel_version"])
         lines.insert(1, "⚙️ " + " ".join(filter(None, [about["title"], about["version"]])))
         counts = json.loads(backup["counts"])
         for key, label in (("users", "کاربر"), ("clients", "کلاینت"), ("inbounds", "اینباند")):
             if key in counts:
-                lines.append(f"👥 {counts[key]} {label}")
+                lines.append(f"👥 {counts[key]} {words.say(label)}")
     if encrypted:
-        lines.append("🔒 رمزدار")
+        lines.append(words.say("🔒 رمزدار"))
     if parts > 1:
-        lines.append(f"🧩 بخش {part} از {parts}")
+        lines.append(words.say("🧩 بخش {part} از {parts}").format(part=part, parts=parts))
     if part == parts:
         lines.append(f"SHA-256: {digest}")
     return "\n".join(lines)

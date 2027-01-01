@@ -1,5 +1,6 @@
 import { toast } from '@nyxon/nasim';
 import { QueryClient, useMutation, useQuery } from '@tanstack/react-query';
+import { language, otherLanguage, switchLanguage } from './language';
 import { t } from './strings';
 
 export class ApiError extends Error {
@@ -19,7 +20,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   try {
     answer = await fetch(`/api${path}`, {
       method,
-      headers: { 'X-Hub': '1', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+      headers: { 'X-Hub': '1', 'X-Language': language, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
@@ -45,6 +46,10 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+/** The hub's alerts and captions follow the panel's language. */
+export const changeLanguage = () =>
+  void api('/settings', 'PATCH', { language: otherLanguage }).catch(() => undefined).then(switchLanguage);
 
 export const reason = (error: unknown) => (error instanceof Error ? error.message : t.common.failed);
 

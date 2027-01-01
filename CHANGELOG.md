@@ -13,6 +13,7 @@ A full rewrite of the Iran panel backuper under its new name, **Backup Hub**.
 - Backup intervals from 1 minute to a week, set per server.
 - Encrypted delivery to Bale and Telegram in parts, with resumed uploads and proxy support.
 - A new web panel built with Nasim: dashboard, servers, backups, destinations and settings.
+- The web panel, its errors and its alerts in English and Persian, switched with one button.
 - A strip of the last 14 days beside every server, and a dashboard chart of good and failed backups.
 - Daily and weekly retention, pinned backups, and a restore guide for each panel.
 - Alerts for late backups, repeated errors and low disk space.

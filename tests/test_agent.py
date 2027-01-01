@@ -155,7 +155,7 @@ def test_custom_paths(server_root, tmp_path):
         agent.collect("custom", str(tmp_path / "o"), custom_paths=["/etc/none"])
 
 
-def test_every_panel_is_described():
+def test_every_panel_is_described(data):
     from hub import panels
     assert {item["id"] for item in panels.catalog()} == set(agent.PANELS)
     assert all(panels.restore_steps(panel) for panel in agent.PANELS)

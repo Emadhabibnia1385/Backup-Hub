@@ -14,7 +14,7 @@ const TONES: Record<string, StatusTone> = { ok: 'success', pending: 'info', fail
 
 const counts = (backup: Backup) =>
   Object.entries(t.backups.counts).filter(([key]) => backup.counts[key] !== undefined)
-    .map(([key, say]) => say(formatNumber(backup.counts[key] ?? 0))).join('، ');
+    .map(([key, say]) => say(formatNumber(backup.counts[key] ?? 0))).join(t.common.comma);
 
 const Sent = ({ deliveries }: { deliveries: Delivery[] }) =>
   deliveries.length ? (
@@ -109,7 +109,7 @@ export function BackupList({ list, filters, server, search }: {
         onRowAction={setOpened}
         rowActions={(row) => (
           <RowActions
-            label={t.common.actionsOf(`${row.server}، ${moment(row.created_at)}`)}
+            label={t.common.actionsOf(`${row.server}${t.common.comma}${moment(row.created_at)}`)}
             items={[
               { id: 'all', label: t.backups.download },
               ...(hasDatabase(row) ? [{ id: 'db', label: t.backups.downloadDb }] : []),

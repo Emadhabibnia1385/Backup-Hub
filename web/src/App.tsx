@@ -1,8 +1,9 @@
-import { AccountMenu, AppShell, ErrorState, FormDialog, LoadingState, TextField, ThemeToggle } from '@nyxon/nasim';
+import { AccountMenu, AppShell, Button, ErrorState, FormDialog, LoadingState, TextField, ThemeToggle } from '@nyxon/nasim';
 import { useState } from 'react';
 import { Route, Switch, useLocation } from 'wouter';
-import { api, ApiError, fieldError, formError, queryClient, reason, useAction, useGet, type Overview } from './api';
+import { api, ApiError, changeLanguage, fieldError, formError, queryClient, reason, useAction, useGet, type Overview } from './api';
 import { Icon } from './icons';
+import { otherLanguage } from './language';
 import { AddServer } from './pages/AddServer';
 import { Backups } from './pages/Backups';
 import { Destinations } from './pages/Destinations';
@@ -57,7 +58,14 @@ function Panel({ username }: { username: string }) {
         tabsLabel={t.nav.tabs}
         nav={nav}
         tabs={nav}
-        topbar={<ThemeToggle lightLabel={t.common.light} darkLabel={t.common.dark} />}
+        topbar={
+          <>
+            <Button variant="ghost" size="sm" onPress={changeLanguage}>
+              <span lang={otherLanguage}>{t.common.otherLanguage}</span>
+            </Button>
+            <ThemeToggle lightLabel={t.common.light} darkLabel={t.common.dark} />
+          </>
+        }
         sidebarFooter={
           <AccountMenu
             name={username}
