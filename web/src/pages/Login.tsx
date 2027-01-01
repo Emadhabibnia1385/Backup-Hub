@@ -13,10 +13,8 @@ export function Login() {
     <main className="grid min-h-dvh place-items-center p-page">
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <span className="grid size-14 place-items-center rounded-xl bg-accent text-accent-foreground shadow-surface">
-            <Icon name="backups" />
-          </span>
-          <h1 className="text-xl font-bold">{t.login.title}</h1>
+          <span className="text-accent"><Icon name="backups" size="lg" /></span>
+          <h1 className="text-xl font-semibold">{t.login.title}</h1>
           <p className="text-sm text-muted">{t.login.hint}</p>
         </div>
         <Card>

@@ -13,10 +13,10 @@ const PATHS = {
   pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
 } as const;
 
-export function Icon({ name }: { name: keyof typeof PATHS }) {
+export function Icon({ name, size = 'md' }: { name: keyof typeof PATHS; size?: 'md' | 'lg' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"
-      strokeLinejoin="round" className="size-5 shrink-0" aria-hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
+      strokeLinejoin="round" className={size === 'lg' ? 'size-10 shrink-0' : 'size-5 shrink-0'} aria-hidden>
       <path d={PATHS[name]} />
     </svg>
   );

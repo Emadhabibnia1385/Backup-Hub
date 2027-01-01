@@ -26,7 +26,7 @@ export function size(bytes: number) {
   const units = t.units.bytes;
   let value = bytes;
   let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
+  while (value >= 1000 && unit < units.length - 1) {
     value /= 1024;
     unit += 1;
   }

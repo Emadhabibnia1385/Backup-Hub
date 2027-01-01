@@ -237,6 +237,19 @@ def test_large_bodies_are_refused_before_they_are_read(client):
     assert client.post("/upload?token=wrong", files={"file": b"x"}).status_code == 403
 
 
+def test_days_show_what_happened(data):
+    ident = db.insert("servers", name="s", mode="ssh", interval_minutes=60, created_at=1)
+    assert storage.days_of(ident) == ["none"] * 14
+    for ago, status in ((0, "ok"), (0, "failed"), (1, "unchanged"), (2, "failed"), (20, "ok")):
+        db.insert("runs", server_id=ident, cause="schedule", status=status, started_at=db.now() - ago * 86400)
+    assert storage.days_of(ident) == ["none"] * 11 + ["failed", "ok", "mixed"]
+    assert [(day["ok"], day["failed"]) for day in storage.series()[-3:]] == [(0, 1), (1, 0), (1, 1)]
+    db.insert("runs", server_id=ident, cause="schedule", status="running", started_at=db.now() - 3 * 86400)
+    assert storage.days_of(ident)[-4] == "none"
+    db.execute("UPDATE runs SET status = 'ok' WHERE status = 'running'")
+    assert storage.days_of(ident)[-4] == "ok"
+
+
 def test_low_disk_is_told_once(data, monkeypatch):
     told, disk = [], {"free": 1 << 30, "total": 100 << 30, "backups": 0}
     monkeypatch.setattr(destinations, "alert", told.append)

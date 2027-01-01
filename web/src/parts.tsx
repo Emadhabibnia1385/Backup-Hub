@@ -1,5 +1,5 @@
-import { Chip, ErrorState, FilterChips, LtrText, Notice, NumberField, StatusChip, type StatusTone, Spinner } from '@nyxon/nasim';
-import type { PanelInfo, Server, Status } from './api';
+import { Chip, ErrorState, FilterChips, formatNumber, LtrText, Notice, NumberField, StatusChip, type StatusTone, Spinner } from '@nyxon/nasim';
+import type { Day, PanelInfo, Server, Status } from './api';
 import { reason } from './api';
 import { minutes } from './format';
 import { t } from './strings';
@@ -59,5 +59,21 @@ export function IntervalField({ label, hint, value, onChange, error }: {
       <FilterChips label={t.add.presets} value={String(value ?? '')} onChange={(next) => onChange(Number(next))}
         options={PRESETS.map((item) => ({ value: String(item), label: minutes(item) }))} />
     </div>
+  );
+}
+
+/** Height says the same as colour, for eyes that do not tell red from green. */
+const DAY: Record<Day, string> = {
+  ok: 'h-4 bg-success/55', mixed: 'h-3 bg-warning', failed: 'h-2 bg-danger', none: 'h-0.5 bg-separator',
+};
+
+/** One mark for each of the last 14 days of a server. */
+export function DayStrip({ days }: { days: Day[] }) {
+  const count = (...kinds: Day[]) => formatNumber(days.filter((day) => kinds.includes(day)).length);
+  const label = t.days.summary(count('ok'), count('mixed', 'failed'), count('none'));
+  return (
+    <span role="img" aria-label={label} title={label} className="inline-flex h-4 items-end gap-0.5 align-middle">
+      {days.map((day, index) => <span key={index} className={`w-1.5 rounded-xs ${DAY[day]}`} />)}
+    </span>
   );
 }

@@ -3,7 +3,7 @@ import { type ListOptions, useListUrlState, useLocalList } from '@nyxon/nasim/li
 import { useLocation } from 'wouter';
 import { api, useAction, useGet, type Server, type Status } from '../api';
 import { ago, minutes } from '../format';
-import { PanelNames, ServerStatus } from '../parts';
+import { DayStrip, PanelNames, ServerStatus } from '../parts';
 import { t } from '../strings';
 
 const LIST: ListOptions = { pageSize: 20, pageSizes: [20, 50, 100], filters: { status: null } };
@@ -12,6 +12,7 @@ const STATES: Status[] = ['ok', 'late', 'failing', 'waiting', 'paused'];
 const COLUMNS: DataColumn<Server>[] = [
   { id: 'name', header: t.servers.name, isRowHeader: true, cell: (row) => <span className="font-medium">{row.name}</span> },
   { id: 'status', header: t.servers.status, cardSummary: true, priority: 'high', cell: (row) => <ServerStatus server={row} /> },
+  { id: 'days', header: t.days.title, cardSummary: true, cell: (row) => <DayStrip days={row.days} /> },
   { id: 'panels', header: t.servers.panel, cell: (row) => <PanelNames panels={row.panels} /> },
   { id: 'last', header: t.servers.last, cell: (row) => (row.last_ok_at ? ago(row.last_ok_at) : t.common.never) },
   { id: 'interval', header: t.servers.every, cell: (row) => minutes(row.interval_minutes), priority: 'low' },

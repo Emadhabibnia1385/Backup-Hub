@@ -40,7 +40,6 @@ function DestinationCard({ item }: { item: Destination }) {
     <>
       <SectionCard
         title={item.name}
-        icon={<Icon name="send" />}
         description={t.destinations.kinds[item.kind]}
         actions={
           <>

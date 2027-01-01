@@ -273,7 +273,7 @@ def show_server(server, full=False):
         "next_run_at", "agent_version", "hostname", "created_at")}
     result.update(
         enabled=bool(server["enabled"]), status=worker.status_of(server), panels=about,
-        running=worker.running(server["id"]) is not None, backups=totals["count"], size=totals["size"],
+        running=worker.running(server["id"]) is not None, days=storage.days_of(server["id"]), backups=totals["count"], size=totals["size"],
         last_backup_at=totals["newest"], connected=server["mode"] not in ("agent",) or bool(server["token_hash"]))
     if full:
         stored = security.unseal(server["secrets"])

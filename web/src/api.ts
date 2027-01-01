@@ -96,7 +96,10 @@ export type Server = {
   size: number;
   last_backup_at: number | null;
   connected: boolean;
+  /** The last 14 days, oldest first. */
+  days: Day[];
 };
+export type Day = 'ok' | 'mixed' | 'failed' | 'none';
 
 export type Run = {
   id: number;

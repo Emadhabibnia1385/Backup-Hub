@@ -42,4 +42,6 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in FILE.tar.gz.enc 
 
 Restore steps for each panel are on the server's page. Try one on a spare server before you need it.
 
+Design review guided by [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky.
+
 [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

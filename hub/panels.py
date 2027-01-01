@@ -5,7 +5,7 @@ from . import agent
 
 XUI_NAMES = {"3x-ui": "3x-ui (ثنایی)", "alireza-x-ui": "x-ui (علیرضا)", "tx-ui": "TX-UI", "x-panel": "X-Panel",
              "x-ui": "x-ui (قدیمی)", "": "3x-ui / x-ui"}
-NAMES = {"xui": "3x-ui (ثنایی) و خانواده x-ui", "pasarguard": "پاسارگاد", "marzban": "مرزبان", "marzneshin": "مرزنشین",
+NAMES = {"xui": "ثنایی و خانواده x-ui", "pasarguard": "پاسارگاد", "marzban": "مرزبان", "marzneshin": "مرزنشین",
          "rebecca": "ربکا", "remnawave": "رمناویو", "hiddify": "هیدیفای", "sui": "S-UI", "xboard": "Xboard",
          "ibsng": "IBSng", "blitz": "Blitz", "wgdashboard": "WGDashboard", "wgeasy": "wg-easy",
          "amneziawg": "AmneziaWG", "outline": "Outline", "openvpn": "OpenVPN", "openvpnas": "OpenVPN Access Server",

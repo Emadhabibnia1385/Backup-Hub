@@ -196,14 +196,43 @@ def usage():
     return {"backups": db.value("SELECT COALESCE(SUM(size), 0) FROM backups"), "free": disk.free, "total": disk.total}
 
 
-def series(days=14):
-    """Backups, failures per day in Tehran, oldest first."""
-    today = datetime.now(TEHRAN).replace(hour=0, minute=0, second=0, microsecond=0)
-    start = today - timedelta(days=days - 1)
-    result = defaultdict(lambda: {"ok": 0, "failed": 0})
-    for row in db.rows("SELECT started_at, status FROM runs WHERE started_at >= ? AND status != 'running'",
-                       int(start.timestamp())):
-        day = datetime.fromtimestamp(row["started_at"], TEHRAN).strftime("%Y-%m-%d")
-        result[day]["failed" if row["status"] in ("failed", "partial") else "ok"] += 1
-    days_list = [(start + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days)]
-    return [{"day": day, **result[day]} for day in days_list]
+HISTORY_DAYS = 14
+_history = {"key": None, "servers": {}}
+
+
+def history():
+    """{server id: {day number in Tehran: [good runs, failed runs]}}, counted again only after a run has ended."""
+    today = (db.now() + 12600) // 86400
+    runs = db.one("SELECT MAX(id) AS last, (SELECT COUNT(*) FROM runs WHERE status = 'running') AS open FROM runs")
+    key = (str(db.DATA), today, runs["last"], runs["open"], db.value("SELECT COUNT(*) FROM servers"))
+    if _history["key"] != key:
+        servers = defaultdict(dict)
+        for row in db.rows("SELECT server_id, (started_at + 12600) / 86400 AS day, "
+                           "SUM(status IN ('failed', 'partial')) AS failed, COUNT(*) AS total FROM runs "
+                           "WHERE started_at >= ? AND status != 'running' GROUP BY server_id, day",
+                           (today - HISTORY_DAYS + 1) * 86400 - 12600):
+            servers[row["server_id"]][row["day"]] = [row["total"] - row["failed"], row["failed"]]
+        _history.update(key=key, servers=servers, today=today)
+    return _history["servers"], today
+
+
+def days_of(server_id):
+    """ok, mixed, failed or none for each of the last days, oldest first."""
+    servers, today = history()
+    found = servers.get(server_id, {})
+    result = []
+    for day in range(today - HISTORY_DAYS + 1, today + 1):
+        good, failed = found.get(day, (0, 0))
+        result.append("mixed" if good and failed else "ok" if good else "failed" if failed else "none")
+    return result
+
+
+def series():
+    """Good and failed runs of all servers for each day in Tehran, oldest first."""
+    servers, today = history()
+    result = []
+    for day in range(today - HISTORY_DAYS + 1, today + 1):
+        pairs = [found[day] for found in servers.values() if day in found]
+        result.append({"day": datetime.fromtimestamp(day * 86400, timezone.utc).strftime("%Y-%m-%d"),
+                       "ok": sum(pair[0] for pair in pairs), "failed": sum(pair[1] for pair in pairs)})
+    return result

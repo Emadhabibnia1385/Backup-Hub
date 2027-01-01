@@ -48,16 +48,13 @@ function Panel({ username }: { username: string }) {
     <>
       <AppShell
         brand={
-          <span className="flex items-center gap-2 font-bold">
-            <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-foreground">
-              <Icon name="backups" />
-            </span>
+          <span className="flex items-center gap-2 font-semibold">
+            <span className="text-accent"><Icon name="backups" /></span>
             {t.common.brand}
           </span>
         }
         navLabel={t.nav.label}
         tabsLabel={t.nav.tabs}
-        navDensity="comfortable"
         nav={nav}
         tabs={nav}
         topbar={<ThemeToggle lightLabel={t.common.light} darkLabel={t.common.dark} />}

@@ -9,7 +9,7 @@ import {
   api, fieldError, formError, useAction, useCatalog, useGet, type Destination, type Enrollment, type Run, type ServerDetail,
 } from '../api';
 import { ago, minutes, moment, size } from '../format';
-import { FormError, IntervalField, LoadError, Mixed, PanelNames, ServerStatus } from '../parts';
+import { DayStrip, FormError, IntervalField, LoadError, Mixed, PanelNames, ServerStatus } from '../parts';
 import { t } from '../strings';
 import { ACCESS_FIELDS, type Access, AccessFields, EMPTY_ACCESS, Install, PanelFields, secretsOf, splitPaths } from './AddServer';
 import { BackupList } from './Backups';
@@ -65,6 +65,7 @@ export function ServerPage({ id }: { id: number }) {
               label: t.detail.next,
               value: server.next_run_at * 1000 < Date.now() + 60_000 ? t.detail.soon : moment(server.next_run_at),
             },
+            { label: t.days.title, value: <DayStrip days={server.days} /> },
             { label: t.detail.every, value: minutes(server.interval_minutes) },
             { label: t.detail.stored, value: t.detail.storedValue(formatNumber(server.backups), size(server.size)) },
             { label: t.servers.mode, value: t.mode[server.mode] },

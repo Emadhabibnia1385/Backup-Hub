@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 CREATE INDEX IF NOT EXISTS runs_server ON runs(server_id, id);
 CREATE INDEX IF NOT EXISTS runs_time ON runs(started_at);
+CREATE INDEX IF NOT EXISTS runs_open ON runs(server_id) WHERE status = 'running';
 CREATE TABLE IF NOT EXISTS backups (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   server_id INTEGER NOT NULL REFERENCES servers(id) ON DELETE CASCADE,

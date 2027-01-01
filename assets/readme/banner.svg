@@ -1,24 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Backup Hub">
-<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1517"/><stop offset="1" stop-color="#0a2b29"/></linearGradient>
-<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-<radialGradient id="g"><stop offset="0" stop-color="#14b8a6" stop-opacity=".35"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
-<style>text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.f{stroke:#2dd4bf;stroke-width:2;fill:none;stroke-dasharray:5 9;animation:m 1.2s linear infinite}@keyframes m{to{stroke-dashoffset:-14}}@media (prefers-reduced-motion:reduce){.f{animation:none}}</style></defs>
-<rect width="1280" height="420" rx="28" fill="url(#b)"/><circle cx="905" cy="210" r="230" fill="url(#g)"/>
-<rect x="64" y="66" width="60" height="60" rx="16" fill="url(#a)"/><g transform="translate(77 79) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v5H2zM4 8v12h16V8M12 11v6M9 14.5l3 3 3-3"/></g>
-<text x="64" y="206" font-size="66" font-weight="800" fill="#f0fdfa" letter-spacing="-1.5">Backup Hub</text>
-<text x="66" y="250" font-size="22" fill="#a7c4c1">Every VPN panel, backed up by the minute.</text>
-<text x="66" y="281" font-size="22" fill="#a7c4c1">Checked, encrypted, sent to Bale and Telegram.</text>
-<rect x="66" y="322" width="132" height="36" rx="18" fill="#fff" fill-opacity=".06" stroke="#2dd4bf" stroke-opacity=".35"/><text x="132.0" y="346" font-size="15" fill="#99f6e4" text-anchor="middle">AES-256</text>
-<rect x="210" y="322" width="150" height="36" rx="18" fill="#fff" fill-opacity=".06" stroke="#2dd4bf" stroke-opacity=".35"/><text x="285.0" y="346" font-size="15" fill="#99f6e4" text-anchor="middle">SHA-256 check</text>
-<rect x="372" y="322" width="120" height="36" rx="18" fill="#fff" fill-opacity=".06" stroke="#2dd4bf" stroke-opacity=".35"/><text x="432.0" y="346" font-size="15" fill="#99f6e4" text-anchor="middle">RTL web UI</text>
-<path class="f" d="M738 71 C 800 71, 800 210, 850 210"/><rect x="590" y="50" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="71" r="4" fill="#34d399"/><text x="626" y="77" font-size="16" fill="#d5e7e5">3x-ui</text>
-<path class="f" d="M738 126 C 800 126, 800 210, 850 210"/><rect x="590" y="105" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="126" r="4" fill="#34d399"/><text x="626" y="132" font-size="16" fill="#d5e7e5">PasarGuard</text>
-<path class="f" d="M738 181 C 800 181, 800 210, 850 210"/><rect x="590" y="160" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="181" r="4" fill="#34d399"/><text x="626" y="187" font-size="16" fill="#d5e7e5">Marzban</text>
-<path class="f" d="M738 236 C 800 236, 800 210, 850 210"/><rect x="590" y="215" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="236" r="4" fill="#34d399"/><text x="626" y="242" font-size="16" fill="#d5e7e5">Marzneshin</text>
-<path class="f" d="M738 291 C 800 291, 800 210, 850 210"/><rect x="590" y="270" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="291" r="4" fill="#34d399"/><text x="626" y="297" font-size="16" fill="#d5e7e5">Hiddify</text>
-<path class="f" d="M738 346 C 800 346, 800 210, 850 210"/><rect x="590" y="325" width="148" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><circle cx="610" cy="346" r="4" fill="#34d399"/><text x="626" y="352" font-size="16" fill="#d5e7e5">+ 13 more</text>
-<rect x="850" y="140" width="150" height="140" rx="24" fill="url(#a)"/><g transform="translate(895 162) scale(2.5)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v5H2zM4 8v12h16V8M12 11v6M9 14.5l3 3 3-3"/></g><text x="925" y="256" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Backup Hub</text>
-<path class="f" d="M1000 210 C 1045 210, 1045 141, 1080 141"/><rect x="1080" y="120" width="136" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><text x="1148" y="147" font-size="16" fill="#d5e7e5" text-anchor="middle">Bale</text>
-<path class="f" d="M1000 210 C 1045 210, 1045 210, 1080 210"/><rect x="1080" y="189" width="136" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><text x="1148" y="216" font-size="16" fill="#d5e7e5" text-anchor="middle">Telegram</text>
-<path class="f" d="M1000 210 C 1045 210, 1045 279, 1080 279"/><rect x="1080" y="258" width="136" height="42" rx="12" fill="#10201f" stroke="#2a4a47"/><text x="1148" y="285" font-size="16" fill="#d5e7e5" text-anchor="middle">Web panel</text>
+<style>text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
+<rect width="1280" height="420" rx="16" fill="#161818"/>
+<g transform="translate(64 84) scale(1.7)" fill="none" stroke="#4fb3a5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 4h18v3H3zM12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></g>
+<text x="68" y="206" font-size="60" font-weight="600" fill="#f1f3f2">Backup Hub</text>
+<text x="68" y="256" font-size="22" fill="#a3aaa8">Every VPN panel, backed up by the minute,</text>
+<text x="68" y="288" font-size="22" fill="#a3aaa8">checked, encrypted and sent to Bale or Telegram</text>
+<rect x="640" y="48" width="576" height="324" rx="14" fill="#1e2121" stroke="#fff" stroke-opacity=".08"/>
+<text x="664" y="82" font-size="15" fill="#8b9391">Server</text><text x="812" y="82" font-size="15" fill="#8b9391">Panel</text><text x="1192" y="82" font-size="15" fill="#8b9391" text-anchor="end">Last 14 days</text>
+<path d="M640 100h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="133" font-size="18" font-weight="500" fill="#e6e9e8">Frankfurt</text><text x="812" y="133" font-size="18" fill="#a3aaa8">3x-ui</text>
+<rect x="1013" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="120" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1091" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 152h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="185" font-size="18" font-weight="500" fill="#e6e9e8">Helsinki</text><text x="812" y="185" font-size="18" fill="#a3aaa8">PasarGuard</text>
+<rect x="1013" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="172" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1156" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 204h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="237" font-size="18" font-weight="500" fill="#e6e9e8">Amsterdam</text><text x="812" y="237" font-size="18" fill="#a3aaa8">Marzban</text>
+<rect x="1013" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 256h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="289" font-size="18" font-weight="500" fill="#e6e9e8">Istanbul</text><text x="812" y="289" font-size="18" fill="#a3aaa8">Marzneshin</text>
+<rect x="1013" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="276" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1065" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="282" width="10" height="12" rx="2" fill="#d4544e"/>
+<path d="M640 308h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="341" font-size="18" font-weight="500" fill="#e6e9e8">Tehran</text><text x="812" y="341" font-size="18" fill="#a3aaa8">S-UI</text>
+<rect x="1013" y="343" width="10" height="3" rx="2" fill="#3a3f3f"/>
+<rect x="1026" y="343" width="10" height="3" rx="2" fill="#3a3f3f"/>
+<rect x="1039" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
 </svg>
