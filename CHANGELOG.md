@@ -2,7 +2,7 @@
 
 **English** · [فارسی](CHANGELOG.fa.md)
 
-## 4.0.0
+## 2.0.0
 
 A full rewrite of the Iran panel backuper under its new name, **Backup Hub**.
 
@@ -17,7 +17,7 @@ A full rewrite of the Iran panel backuper under its new name, **Backup Hub**.
 - A strip of the last 14 days beside every server, and a dashboard chart of good and failed backups.
 - Daily and weekly retention, pinned backups, and a restore guide for each panel.
 - Alerts for late backups, repeated errors and low disk space.
-- A one-line installer with updates that roll back, and migration from version 3.
+- A one-line installer with updates that roll back, and migration from the old version.
 
 ### Security
 

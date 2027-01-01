@@ -102,7 +102,7 @@ systemctl daemon-reload
 systemctl enable backup-hub-agent >/dev/null 2>&1
 systemctl restart backup-hub-agent
 
-# The client of version 3 would send the same database a second time.
+# The client of the old version would send the same database a second time.
 if systemctl list-unit-files xui-push-backup.timer 2>/dev/null | grep -q xui-push-backup; then
   systemctl disable --now xui-push-backup.timer >/dev/null 2>&1 || true
   good "the old push timer was switched off (its files are still there)"

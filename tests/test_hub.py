@@ -459,7 +459,7 @@ def test_api_says_what_is_wrong(data, http_server, tmp_path):
             sources.api_collect({"address": address, "panel": "xui"}, secrets, str(tmp_path))
 
 
-# ------------------------------------------------------------------ version 3
+# ------------------------------------------------------------------ the old version
 
 def test_old_clients_go_on_working(client, tmp_path):
     db.set_setting("legacy_token_hash", security.token_hash("oldtoken"))

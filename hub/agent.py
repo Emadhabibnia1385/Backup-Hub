@@ -30,7 +30,7 @@ import tempfile
 import time
 from urllib.parse import unquote, urlparse
 
-AGENT_VERSION = "4.0.0"
+AGENT_VERSION = "2.0.0"
 CONFIG_PATH = "/etc/backup-hub-agent.json"
 MAX_EXTRA_FILE = 64 * 1024 * 1024  # a single non-database file larger than this is skipped, and said so
 

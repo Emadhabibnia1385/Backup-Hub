@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#panels">Supported panels</a> · <a href="#bale">Connect Bale</a> · <a href="#restore">Restore</a> · <a href="#upgrade">Upgrade from version 3</a> · <a href="#faq">Troubleshooting</a>
+  <a href="#install">Install</a> · <a href="#panels">Supported panels</a> · <a href="#bale">Connect Bale</a> · <a href="#restore">Restore</a> · <a href="#upgrade">Upgrade from the old version</a> · <a href="#faq">Troubleshooting</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Emadhabibnia1385/Backup-Hub/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/Emadhabibnia1385/Backup-Hub/tests.yml?branch=main&style=flat-square&color=0f766e&labelColor=134e4a&label=tests" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/version-4.0.0-0f766e?style=flat-square&labelColor=134e4a" alt="Version 4.0.0">
+  <img src="https://img.shields.io/badge/version-2.0.0-0f766e?style=flat-square&labelColor=134e4a" alt="Version 2.0.0">
   <img src="https://img.shields.io/badge/python-3.10%2B-0f766e?style=flat-square&labelColor=134e4a" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/UI-Nasim-0f766e?style=flat-square&labelColor=134e4a" alt="Nasim UI">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f766e?style=flat-square&labelColor=134e4a" alt="MIT license"></a>
@@ -119,7 +119,7 @@ The archive holds `manifest.json` (the panel's version and checksums), a `db` fo
 
 <a id="upgrade"></a>
 
-## Upgrade from version 3
+## Upgrade from the old version
 
 Run the installer on the same master server. It finds the previous version in `/root/backup-hub` and moves its servers and backups over; the old folder is left untouched. Old clients keep working until you replace each one with the new agent from its server's page.
 

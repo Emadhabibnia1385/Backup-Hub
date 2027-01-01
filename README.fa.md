@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="#install">نصب</a> · <a href="#panels">پنل‌های پشتیبانی‌شده</a> · <a href="#bale">اتصال بله</a> · <a href="#restore">بازگردانی</a> · <a href="#upgrade">ارتقا از نسخه‌ی ۳</a> · <a href="#faq">رفع مشکل</a>
+  <a href="#install">نصب</a> · <a href="#panels">پنل‌های پشتیبانی‌شده</a> · <a href="#bale">اتصال بله</a> · <a href="#restore">بازگردانی</a> · <a href="#upgrade">ارتقا از نسخه‌ی قدیمی</a> · <a href="#faq">رفع مشکل</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Emadhabibnia1385/Backup-Hub/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/Emadhabibnia1385/Backup-Hub/tests.yml?branch=main&style=flat-square&color=0f766e&labelColor=134e4a&label=tests" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/version-4.0.0-0f766e?style=flat-square&labelColor=134e4a" alt="Version 4.0.0">
+  <img src="https://img.shields.io/badge/version-2.0.0-0f766e?style=flat-square&labelColor=134e4a" alt="Version 2.0.0">
   <img src="https://img.shields.io/badge/python-3.10%2B-0f766e?style=flat-square&labelColor=134e4a" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/UI-Nasim-0f766e?style=flat-square&labelColor=134e4a" alt="Nasim UI">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f766e?style=flat-square&labelColor=134e4a" alt="MIT license"></a>
@@ -119,7 +119,7 @@ tar -xzf FILE.tar.gz
 
 <a id="upgrade"></a>
 
-## ارتقا از نسخه‌ی ۳
+## ارتقا از نسخه‌ی قدیمی
 
 نصب‌کننده را روی همان سرور مستر اجرا کن. نسخه‌ی قبلی را در `/root/backup-hub` پیدا می‌کند و سرورها و بکاپ‌ها را منتقل می‌کند؛ پوشه‌ی قبلی دست نمی‌خورد. کلاینت‌های قدیمی هم به کارشان ادامه می‌دهند تا با فرصت، از صفحه‌ی هر سرور «جایگزینی با ایجنت جدید» را بزنی.
 

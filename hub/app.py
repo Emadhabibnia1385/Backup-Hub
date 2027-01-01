@@ -1,4 +1,4 @@
-"""HTTP: the web panel's API, the agents' API, and the two addresses clients of version 3 still use."""
+"""HTTP: the web panel's API, the agents' API, and the two addresses clients of the old version still use."""
 import gzip
 import hashlib
 import ipaddress
@@ -868,7 +868,7 @@ def agent_done(body: Done, server: Agent):
     return {}
 
 
-# ------------------------------------------------------------------ clients of version 3
+# ------------------------------------------------------------------ clients of the old version
 
 def legacy_token(token):
     stored = db.setting("legacy_token_hash")

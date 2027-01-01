@@ -31,7 +31,7 @@ def set_admin(username, password):
 
 
 def migrate(folder):
-    """Takes the servers, the upload token and the .db files of version 3. The old folder is only read."""
+    """Takes the servers, the upload token and the .db files of the old version. The old folder is only read."""
     source = Path(folder) / "data"
     old = json.loads((source / "config.json").read_text(encoding="utf-8"))
     if old.get("upload_token"):

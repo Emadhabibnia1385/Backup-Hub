@@ -109,7 +109,7 @@ install_hub() {
   if [ -f "$OLD/data/config.json" ]; then
     legacy="$(sed -n 's/^PORT *= *\([0-9]*\).*/\1/p' "$OLD/backup_hub.py" 2>/dev/null | head -1)"
     legacy="${legacy:-8080}"
-    say "version 3 was found; its clients can go on sending to port $legacy until you replace them"
+    say "the old version was found; its clients can go on sending to port $legacy until you replace them"
   fi
   fetch
   hub init --username "$name" --host "$host" --port "$port" --tls "$tls" --cert "$cert" --key "$key" --legacy-port "$legacy" </dev/tty
@@ -124,7 +124,7 @@ install_hub() {
 }
 
 migrate() {
-  [ -f "$OLD/data/config.json" ] || die "no version 3 in $OLD"
+  [ -f "$OLD/data/config.json" ] || die "no old version in $OLD"
   local copy
   copy="$(mktemp -d "$DATA/old.XXXXXX")"
   cp -r "$OLD/data" "$copy/"
@@ -178,7 +178,7 @@ run() {
 }
 
 if [ $# -gt 0 ]; then run "$1"; exit; fi
-printf '\n  \033[1mBackup Hub\033[0m\n\n  1) install\n  2) update\n  3) change password\n  4) take over version 3\n  5) status\n  6) logs\n  7) uninstall\n  0) exit\n\n'
+printf '\n  \033[1mBackup Hub\033[0m\n\n  1) install\n  2) update\n  3) change password\n  4) take over the old version\n  5) status\n  6) logs\n  7) uninstall\n  0) exit\n\n'
 case "$(ask 'choose' 0)" in
   1) run install ;; 2) run update ;; 3) run password ;; 4) run migrate ;;
   5) run status ;; 6) run logs ;; 7) run uninstall ;; *) exit 0 ;;
