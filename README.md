@@ -26,6 +26,10 @@
 When a panel's server is lost, its users, keys and subscription links go with it. **Backup Hub** runs on a separate server, takes backups from all your panels, checks that every file is sound, and sends an encrypted copy to Bale or Telegram. If a server falls behind, it tells you.
 
 <p align="center">
+  <img src="./assets/readme/intro.gif" width="100%" alt="A 9-second tour of Backup Hub 2: the dashboard, supported panels, encrypted copies in Bale and Telegram, and the panel in Persian and English">
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dashboard-dark.jpg">
     <img src="./assets/readme/dashboard.jpg" width="100%" alt="The dashboard with server status, recent backups and a chart of good and failed backups over 14 days">
