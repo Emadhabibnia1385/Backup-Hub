@@ -1,264 +1,206 @@
+<p align="center">
+  <img src="./assets/readme/banner.svg" width="100%" alt="Backup Hub: بکاپ همه‌ی پنل‌های VPN در یک هاب، رمزدار و با ارسال به بله و تلگرام">
+</p>
 
-<div align="center">
+<h1 align="center">بکاپ هاب</h1>
 
-<!-- اگر نمی‌خوای فایل اضافه تو ریپو باشه، لوگو رو بیرون آپلود کن و لینک مستقیمش رو جایگزین کن -->
-<!-- <img src="LINK_TO_LOGO.png" alt="xui_HUB Logo" width="240"/> -->
+<p align="center">
+  بکاپ همه‌ی پنل‌های VPN در یک جا:<br>
+  با فاصله‌ی دقیقه‌ای، بررسی‌شده، رمزدار، و با یک نسخه در بله و تلگرام.
+</p>
 
-# 🤖 xui_HUB
+<p align="center">
+  <a href="#install">نصب</a> · <a href="#panels">پنل‌های پشتیبانی‌شده</a> · <a href="#bale">اتصال بله</a> · <a href="#restore">بازگردانی</a> · <a href="#upgrade">ارتقا از نسخه‌ی ۳</a> · <a href="#faq">رفع مشکل</a>
+</p>
 
-### هاب مدیریت پنل‌های 3x-ui در تلگرام + ادغام کلاینت‌ها از چند پورت به یک پورت (مثل 443)
+<p align="center">
+  <a href="https://github.com/Emadhabibnia1385/Backup-Hub/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/Emadhabibnia1385/Backup-Hub/tests.yml?branch=main&style=flat-square&color=0f766e&labelColor=134e4a&label=tests" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/version-4.0.0-0f766e?style=flat-square&labelColor=134e4a" alt="Version 4.0.0">
+  <img src="https://img.shields.io/badge/python-3.10%2B-0f766e?style=flat-square&labelColor=134e4a" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/UI-Nasim-0f766e?style=flat-square&labelColor=134e4a" alt="Nasim UI">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f766e?style=flat-square&labelColor=134e4a" alt="MIT license"></a>
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://telegram.org)
-[![Stars](https://img.shields.io/github/stars/Emadhabibnia1385/xui_HUB?style=for-the-badge&logo=github)](https://github.com/Emadhabibnia1385/xui_HUB/stargazers)
+<p align="center"><b>فارسی</b> · <a href="README.en.md">English</a></p>
 
-**ربات تلگرام برای مدیریت پنل‌ها و ادغام خودکار کلاینت‌های چند Inbound داخل یک پورت مقصد**
+سرور پنل که از دست برود، کاربرها، کلیدها و لینک‌های اشتراک هم با آن می‌روند. **بکاپ هاب** روی یک سرور جدا می‌نشیند، از همه‌ی پنل‌ها بکاپ می‌گیرد، سالم بودن هر فایل را بررسی می‌کند و یک نسخه‌ی رمزدار به بله یا تلگرام می‌فرستد. اگر بکاپ سروری عقب بیفتد، خودش خبر می‌دهد.
 
-[نصب سریع](#-نصب-سریع) • [ویژگی‌ها](#-ویژگیها) • [راهنمای استفاده](#-راهنمای-استفاده) • [رفع مشکل](#-رفع-مشکلات-رایج) • [پشتیبانی](#-پشتیبانی)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dashboard-dark.jpg">
+    <img src="./assets/readme/dashboard.jpg" width="100%" alt="داشبورد بکاپ هاب با وضعیت سرورها، آخرین بکاپ‌ها و نمودار بکاپ‌های موفق و ناموفق ۱۴ روز">
+  </picture>
+</p>
+<p align="center"><sub>تصویرها با داده‌ی نمونه گرفته شده‌اند.</sub></p>
 
----
+## چه کار می‌کند
 
-</div>
+| | |
+| --- | --- |
+| **فاصله‌ی دقیقه‌ای** | برای هر سرور جدا، از ۱ دقیقه تا یک هفته. اگر چیزی عوض نشده باشد، نسخه‌ی تکراری ذخیره نمی‌شود. |
+| **تشخیص خودکار** | پنل‌های روی سرور، نسخه و نوع دیتابیس را خودش پیدا می‌کند. |
+| **بکاپ بررسی‌شده** | دیتابیس زنده با ابزار خودش کپی می‌شود و SHA-256 و سلامت دیتابیس پیش از ذخیره چک می‌شود. |
+| **بله و تلگرام** | فایل‌ها رمزدار می‌روند، فایل بزرگ چندبخشی می‌شود و ارسال قطع‌شده از همان بخش ادامه پیدا می‌کند. |
+| **نگهداری هوشمند** | آخرین‌ها، یکی برای هر روز و یکی برای هر هفته می‌ماند. بکاپ مهم را می‌شود سنجاق کرد. |
+| **هشدار** | بکاپ عقب‌افتاده، خطای پشت سر هم و پر شدن دیسک، همراه خبر درست شدنش. |
+| **پنل وب فارسی** | راست‌به‌چپ، روشن و تاریک، مناسب موبایل؛ ساخته‌شده با [نسیم](https://nasim.nyxon.tech/). |
 
-## 📖 درباره xui_HUB
+<a id="install"></a>
 
-**xui_HUB** یک ربات تلگرام برای مدیریت پنل‌های **3x-ui / x-ui** است که به شما اجازه می‌دهد:
+## نصب
 
-- چند پنل (سرور) را داخل ربات ذخیره کنید
-- از داخل تلگرام عملیات **ادغام کلاینت‌ها** از چند پورت (Inbound) به یک پورت مقصد را انجام دهید (مثلاً 443)
-
-> ✅ این ربات **ادمین‌اونلی نیست** و هر کسی که ربات را استارت کند می‌تواند برای پنل‌های خودش از آن استفاده کند.  
-> ✅ اطلاعات فقط در حد **پنل‌های هر کاربر** ذخیره می‌شود (کاربرها پنل‌های همدیگر را نمی‌بینند).  
-> ✅ مراحل ادغام و داده‌های موقت بعد از اتمام عملیات **پاک می‌شوند**.
-
----
-
-## ✨ ویژگی‌ها
-
-<table>
-<tr>
-<td width="33%" align="center">
-
-### 🛠 مدیریت پنل‌ها
-✅ افزودن پنل  
-✅ ویرایش پنل  
-✅ حذف پنل  
-✅ ذخیره جدا برای هر کاربر
-
-</td>
-<td width="33%" align="center">
-
-### 🔀 ادغام پورت‌ها
-✅ ادغام کلاینت‌های چند پورت ورودی  
-✅ انتقال به پورت مقصد (مثل 443)  
-✅ جلوگیری از کلاینت تکراری (در حد کلیدهای شناسه)
-
-</td>
-<td width="33%" align="center">
-
-### 🔐 اتصال امن
-✅ اتصال با SSH  
-✅ اجرای دستورها روی سرور  
-✅ بکاپ best-effort از دیتابیس قبل از تغییر
-
-</td>
-</tr>
-</table>
-
----
-
-## 🚀 نصب سریع
-
-### نصب خودکار (پیشنهادی) ⚡
-
-روی سرور (Ubuntu/Debian) فقط این دستور را اجرا کنید:
+روی یک سرور **جدا از پنل‌ها** با Ubuntu 22.04 یا Debian 12 به بالا:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Emadhabibnia1385/xui_HUB/main/install.sh)
-````
-
-بعد از نصب، توکن ربات را وارد می‌کنید و سرویس به صورت خودکار اجرا می‌شود.
-
-> **نیازمندی:** اجرا با `root` یا `sudo`
-
----
-
-## 🎮 مدیریت سرویس (systemd)
-
-```bash
-# وضعیت
-systemctl status xuihub --no-pager -l
-
-# شروع
-systemctl start xuihub
-
-# توقف
-systemctl stop xuihub
-
-# ریستارت
-systemctl restart xuihub
-
-# لاگ زنده
-journalctl -u xuihub -f
+curl -fsSL https://raw.githubusercontent.com/Emadhabibnia1385/Backup-Hub/main/install-hub.sh -o install-hub.sh && sudo bash install-hub.sh
 ```
 
----
+از منو `install` را بزن. نصب‌کننده نوع HTTPS، پورت (پیش‌فرض `8443`) و رمز مدیر را می‌پرسد و آدرس پنل را نشان می‌دهد. دامنه لازم نیست.
 
-## 📱 راهنمای استفاده
+> [!IMPORTANT]
+> بعد از نصب، یک کپی از `/var/lib/backup-hub/secret.key` را جای دیگری نگه دار. بدون آن، رمزها و توکن‌های ذخیره‌شده‌ی هاب خوانده نمی‌شوند.
 
-### 1) ساخت ربات و گرفتن Token
+## اضافه کردن سرور
 
-1. به [@BotFather](https://t.me/BotFather) پیام دهید
-2. دستور `/newbot` را ارسال کنید
-3. نام و یوزرنیم ربات را وارد کنید
-4. **توکن** را کپی کنید و هنگام نصب وارد کنید
+<img src="./assets/readme/servers.jpg" width="100%" alt="فهرست سرورها با وضعیت، نوار ۱۴ روز گذشته، پنل، نسخه و فاصله‌ی بکاپ">
 
-### 2) کار با ربات
+در پنل وب «افزودن سرور» را بزن و یکی از سه راه را انتخاب کن:
 
-* `/start` را بزنید
-* از منوی اصلی:
+| روش | مناسب برای | روی سرور چه نصب می‌شود؟ |
+| --- | --- | --- |
+| **ایجنت** (پیشنهادی) | همه‌ی پنل‌ها، سرور پشت فایروال یا NAT | یک سرویس کوچک. خودش به هاب وصل می‌شود و پورتی باز نمی‌کند. |
+| **SSH** | همه‌ی پنل‌ها، وقتی نمی‌خواهی چیزی نصب شود | هیچ |
+| **API پنل** | خانواده‌ی x-ui و S-UI، وقتی به سرور دسترسی نداری | هیچ |
 
-  * **🛠 مدیریت پنل‌ها** → افزودن/ویرایش/حذف پنل
-  * **🔀 ادغام پورت‌ها** → انتخاب پنل → وارد کردن پورت‌های ورودی → پورت مقصد → `OK`
+برای ایجنت، پنل وب یک دستور یک‌بارمصرف می‌دهد. آن را روی سرور بزن و همان صفحه رسیدن اولین بکاپ را نشان می‌دهد.
 
----
+<a id="panels"></a>
 
-## 🧩 افزودن پنل (چه اطلاعاتی لازم است؟)
+## پنل‌های پشتیبانی‌شده
 
-در بخش **اضافه کردن پنل** این موارد را می‌پرسد:
+| خانواده | پنل‌ها |
+| --- | --- |
+| **x-ui** | 3x-ui (ثنایی) قدیم و جدید، x-ui علیرضا، TX-UI و x-ui قدیمی |
+| **مرزبان و هم‌خانواده‌ها** | مرزبان، مرزنشین، پاسارگاد قدیم و جدید، ربکا |
+| **مدیریت کامل** | هیدیفای، Remnawave، S-UI، Xboard، IBSng، Blitz |
+| **وایرگارد و بقیه** | WGDashboard، wg-easy، AmneziaWG، Outline، OpenVPN، OpenVPN Access Server، SoftEther |
+| **هر چیز دیگر** | «مسیر دلخواه»: هر فایل و پوشه‌ای که بدهی |
 
-* IP یا دامنه پنل
-* HTTP یا HTTPS
-* پورت پنل
-* پچ پنل (مثلاً `/panel`)
-* یوزرنیم/پسورد پنل
-* SSH Host (سرور)
-* SSH User / SSH Port / SSH Password
+دیتابیس‌های SQLite، MySQL / MariaDB و PostgreSQL / TimescaleDB، و نصب با Docker پوشش داده شده‌اند.
 
-> نکته: فعلاً برای ادغام، ربات از SSH استفاده می‌کند (اطلاعات پنل صرفاً برای نگهداری/توسعه‌های بعدی است).
+<a id="bale"></a>
 
----
+## اتصال بله یا تلگرام
 
-## 🔀 ادغام پورت‌ها دقیقاً چطور کار می‌کند؟
+<img src="./assets/readme/destinations-dark.jpg" width="100%" alt="تنظیمات مقصد بله: رمزگذاری، متن بی‌نشان و هشدار خرابی">
 
-* شما پورت مقصد را **از قبل داخل پنل** می‌سازید (Inbound مقصد)
-* سپس در ربات:
+1. در بله از `@botfather` یک ربات بساز و توکنش را بردار.
+2. ربات را به گروه بکاپ اضافه کن و آنجا یک پیام بنویس.
+3. در بخش «بله و تلگرام» توکن را وارد کن. هاب گفتگوها را پیدا می‌کند؛ یکی را انتخاب کن.
 
-  1. پنل را انتخاب می‌کنید
-  2. تعداد پورت‌های ورودی را می‌دهید
-  3. پورت‌های ورودی را وارد می‌کنید
-  4. پورت مقصد را می‌دهید
-  5. `OK` می‌زنید
-* ربات روی سرور:
+فایل‌ها با AES-256 و رمزی که خودت تعیین می‌کنی بسته می‌شوند. **این رمز را جایی بیرون از سرور یادداشت کن.** هاب داخل ایران مستقیم به بله می‌رسد؛ برای تلگرام می‌شود پروکسی گذاشت.
 
-  * دیتابیس `x-ui.db` را پیدا می‌کند
-  * اگر جدول `clients` وجود داشته باشد → روش Table
-  * اگر جدول `clients` وجود نداشته باشد → کلاینت‌ها را از JSON داخل `inbounds.settings` ادغام می‌کند
-  * در پایان سرویس x-ui را ریستارت می‌کند (best-effort)
+<a id="restore"></a>
 
----
+## بازگردانی
 
-## 🐛 رفع مشکلات رایج
+فایلی که از پنل وب دانلود می‌کنی رمز ندارد. برای فایلی که در بله یا تلگرام است، هاب لازم نیست و روی هر لینوکسی باز می‌شود:
+
+```bash
+# اگر فایل چندبخشی است
+cat FILE.tar.gz.enc.part* > FILE.tar.gz.enc
+
+# باز کردن رمز
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in FILE.tar.gz.enc -out FILE.tar.gz
+tar -xzf FILE.tar.gz
+```
+
+داخل آرشیو `manifest.json` (نسخه‌ی پنل و checksumها)، پوشه‌ی `db` و پوشه‌ی `files` است. مراحل برگرداندن هر پنل در صفحه‌ی همان سرور، زبانه‌ی «بازگردانی» نوشته شده. **پیش از روز حادثه یک بار روی سرور آزمایشی امتحانش کن.**
+
+<a id="upgrade"></a>
+
+## ارتقا از نسخه‌ی ۳
+
+نصب‌کننده را روی همان سرور مستر اجرا کن. نسخه‌ی قبلی را در `/root/backup-hub` پیدا می‌کند و سرورها و بکاپ‌ها را منتقل می‌کند؛ پوشه‌ی قبلی دست نمی‌خورد. کلاینت‌های قدیمی هم به کارشان ادامه می‌دهند تا با فرصت، از صفحه‌ی هر سرور «جایگزینی با ایجنت جدید» را بزنی.
+
+## دستورها
+
+```bash
+sudo bash install-hub.sh update      # به‌روزرسانی؛ اگر بالا نیاید، نسخه‌ی قبل برمی‌گردد
+sudo bash install-hub.sh password    # رمز تازه برای مدیر
+sudo bash install-hub.sh status      # وضعیت سرویس
+sudo bash install-hub.sh logs        # لاگ زنده
+sudo bash install-hub.sh uninstall   # حذف برنامه؛ بکاپ‌ها می‌مانند
+```
+
+## امنیت
+
+- اتصال ایجنت با HTTPS و اثر انگشت گواهی بررسی می‌شود، حتی بدون دامنه.
+- کد نصب یک‌بارمصرف است و یک ساعت اعتبار دارد. توکن ایجنت فقط به‌صورت هش ذخیره می‌شود.
+- رمزهای SSH و پنل رمزشده می‌مانند و پنل وب هیچ‌وقت نشانشان نمی‌دهد.
+- ورود محدودیت تلاش دارد و سرویس با کاربر جدا و بدون دسترسی root اجرا می‌شود.
+- با «متن بی‌نشان»، نام پنل و آمار کاربرها در پیام بله و نام فایل نمی‌آید.
+
+گزارش خصوصی مشکل امنیتی: [SECURITY.md](SECURITY.md)
+
+<a id="faq"></a>
+
+## رفع مشکل
 
 <details>
-<summary><b>ربات اجرا نمی‌شود</b></summary>
+<summary><b>مرورگر می‌گوید گواهی معتبر نیست</b></summary>
 
-```bash
-journalctl -u xuihub -n 100 --no-pager
-systemctl status xuihub --no-pager -l
-```
-
+در نصب بدون دامنه، گواهی را خود هاب می‌سازد و این پیام طبیعی است. اگر دامنه داری، هنگام نصب گزینه‌ی ۲ (فایل گواهی) یا ۳ (nginx یا Caddy) را انتخاب کن.
 </details>
 
 <details>
-<summary><b>خطا: ERR_NO_SQLITE3</b></summary>
+<summary><b>سرور بعد از زدن دستور وصل نمی‌شود</b></summary>
 
-روی سرور مقصد sqlite3 نصب نیست:
+روی سرور پنل لاگ را ببین و مطمئن شو به پورت هاب دسترسی دارد:
 
 ```bash
-sudo apt-get update -y
-sudo apt-get install -y sqlite3
-sudo systemctl restart xuihub
+journalctl -u backup-hub-agent -n 50 --no-pager
 ```
 
+کد نصب بعد از یک ساعت باطل می‌شود؛ از صفحه‌ی سرور دستور تازه بگیر.
 </details>
 
 <details>
-<summary><b>خطا: دیتابیس x-ui.db پیدا نشد</b></summary>
+<summary><b>هاب گفتگوی بله را پیدا نمی‌کند</b></summary>
 
-مسیر دیتابیس در سیستم شما متفاوت است یا سطح دسترسی sudo مشکل دارد.
-روی سرور بررسی کنید:
-
-```bash
-sudo find / -maxdepth 6 -name "x-ui.db" 2>/dev/null | head -n 5
-```
-
+ربات باید عضو گروه باشد و بعد از عضویت یک پیام نوشته شده باشد. بعد دوباره «پیدا کردن گفتگوها» را بزن، یا شناسه‌ی گفتگو را دستی وارد کن.
 </details>
 
 <details>
-<summary><b>خطا: ERR_NO_SETTINGS_COL</b></summary>
+<summary><b>سرور به GitHub یا PyPI دسترسی ندارد</b></summary>
 
-در نسخه شما ستون ذخیره‌سازی تنظیمات نام دیگری دارد. روی سرور این را بزنید و خروجی را ارسال کنید:
+پروژه را روی سرور کپی کن و آینه‌ی pip بده:
 
 ```bash
-DB=$(sudo find / -maxdepth 6 -name "x-ui.db" 2>/dev/null | head -n 1)
-sudo sqlite3 "$DB" "PRAGMA table_info(inbounds);"
+sudo HUB_SOURCE=/root/Backup-Hub PIP_INDEX_URL=https://mirror.example/simple bash install-hub.sh install
 ```
-
 </details>
 
----
+## توسعه
 
-## 🔐 نکات امنیتی
-
-* این پروژه برای اجرای عملیات ادغام نیاز به **SSH Password** دارد.
-* توصیه می‌شود:
-
-  * یک یوزر جدا برای عملیات بسازید
-  * دسترسی sudo را محدود و مشخص کنید
-  * توکن ربات را محرمانه نگه دارید
-
----
-
-## 📁 ساختار پروژه
-
-طبق درخواست شما، پروژه فقط همین فایل‌ها را دارد:
-
-```
-xui_HUB/
-├── README.md
-├── LICENSE
-├── bot.py
-├── install.sh
-└── requirements.txt
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r hub/requirements.txt pytest
+python -m pytest                              # تست‌ها
+cd web && npm ci && npm run build             # خروجی در hub/static
 ```
 
----
+| پوشه | محتوا |
+| --- | --- |
+| `hub/` | سرور، زمان‌بندی، ارسال و `agent.py` که روی پنل‌ها اجرا می‌شود |
+| `web/` | پنل وب با React و [نسیم](https://nasim.nyxon.tech/) |
+| `tests/` | تست‌های ایجنت، هاب و مسیر کامل |
+| `bot.py` | ربات قبلی ادغام پورت؛ [راهنمایش](docs/merge-bot.md) |
 
-## 🤝 مشارکت
+تغییرات هر نسخه در [CHANGELOG.md](CHANGELOG.md) است.
 
-مشارکت شما خوشحال‌کننده است:
+## پشتیبانی
 
-1. Fork
-2. ساخت Branch
-3. Commit
-4. Pull Request
+سؤال و مشکل: [Issues](https://github.com/Emadhabibnia1385/Backup-Hub/issues) یا تلگرام [@EmadHabibnia](https://t.me/EmadHabibnia)
 
----
-
-## 📞 پشتیبانی
-
-<div align="center">
-
-[![Telegram](https://img.shields.io/badge/Developer-@EmadHabibnia-blue?style=for-the-badge\&logo=telegram)](https://t.me/EmadHabibnia)
-
-</div>
-
----
-
-<div align="center">
-
-**ساخته شده توسط Emad Habibnia**
-
-</div>
-```
+دانش پنل‌ها از [VPNOpsNyx](https://github.com/nyxon-tech/vpnopsnyx) و رابط کاربری با [نسیم](https://nasim.nyxon.tech/). بازبینی طراحی با راهنمای [unslop](https://github.com/heydamir/unslop) از Damir Sokolovsky. منتشرشده با مجوز [MIT](LICENSE).

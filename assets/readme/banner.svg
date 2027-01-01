@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Backup Hub">
+<style>text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
+<rect width="1280" height="420" rx="16" fill="#161818"/>
+<g transform="translate(64 84) scale(1.7)" fill="none" stroke="#4fb3a5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 4h18v3H3zM12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></g>
+<text x="68" y="206" font-size="60" font-weight="600" fill="#f1f3f2">Backup Hub</text>
+<text x="68" y="256" font-size="22" fill="#a3aaa8">Every VPN panel, backed up by the minute,</text>
+<text x="68" y="288" font-size="22" fill="#a3aaa8">checked, encrypted and sent to Bale or Telegram</text>
+<rect x="640" y="48" width="576" height="324" rx="14" fill="#1e2121" stroke="#fff" stroke-opacity=".08"/>
+<text x="664" y="82" font-size="15" fill="#8b9391">Server</text><text x="812" y="82" font-size="15" fill="#8b9391">Panel</text><text x="1192" y="82" font-size="15" fill="#8b9391" text-anchor="end">Last 14 days</text>
+<path d="M640 100h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="133" font-size="18" font-weight="500" fill="#e6e9e8">Frankfurt</text><text x="812" y="133" font-size="18" fill="#a3aaa8">3x-ui</text>
+<rect x="1013" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="120" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1091" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="114" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 152h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="185" font-size="18" font-weight="500" fill="#e6e9e8">Helsinki</text><text x="812" y="185" font-size="18" fill="#a3aaa8">PasarGuard</text>
+<rect x="1013" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="172" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1156" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="166" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 204h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="237" font-size="18" font-weight="500" fill="#e6e9e8">Amsterdam</text><text x="812" y="237" font-size="18" fill="#a3aaa8">Marzban</text>
+<rect x="1013" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="218" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<path d="M640 256h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="289" font-size="18" font-weight="500" fill="#e6e9e8">Istanbul</text><text x="812" y="289" font-size="18" fill="#a3aaa8">Marzneshin</text>
+<rect x="1013" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1026" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1039" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="276" width="10" height="18" rx="2" fill="#c98a2b"/>
+<rect x="1065" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="270" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="282" width="10" height="12" rx="2" fill="#d4544e"/>
+<path d="M640 308h576" stroke="#fff" stroke-opacity=".08"/><text x="664" y="341" font-size="18" font-weight="500" fill="#e6e9e8">Tehran</text><text x="812" y="341" font-size="18" fill="#a3aaa8">S-UI</text>
+<rect x="1013" y="343" width="10" height="3" rx="2" fill="#3a3f3f"/>
+<rect x="1026" y="343" width="10" height="3" rx="2" fill="#3a3f3f"/>
+<rect x="1039" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1052" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1065" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1078" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1091" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1104" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1117" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1130" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1143" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1156" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1169" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+<rect x="1182" y="322" width="10" height="24" rx="2" fill="#4f9b8a"/>
+</svg>
